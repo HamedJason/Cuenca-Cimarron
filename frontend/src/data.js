@@ -160,6 +160,38 @@ export const sources = {
   safeWater: "https://cevece.edomex.gob.mx/sites/cevece.edomex.gob.mx/files/files/docs/tripticos/2023/Semana22.pdf",
 };
 
+// Aviso de lluvias en el inicio. Sale del mensaje de la gobernadora Marina del Pilar con
+// información de Protección Civil BC (29 de noviembre de 2026). Se muestra desde `from` y
+// deja de verse sola en `until` (hora local). Para un aviso nuevo, cambiar este objeto.
+// Los albergues de DIF BC cubren los 7 municipios; por eso el aviso sale en todos.
+export const weatherAlert = {
+  id: "lluvias-30nov-2026",
+  from: "2026-11-29T00:00:00",
+  until: "2026-12-03T00:00:00",
+  source: "Protección Civil Baja California, vía la gobernadora Marina del Pilar · 29 de noviembre de 2026",
+  title: "Lluvias de lunes a miércoles en todo el estado",
+  lead: "El martes será el día con más lluvia. Prepárate desde hoy: unos minutos ahora evitan problemas después",
+  days: [
+    { date: "2026-11-30", short: "Lun 30", label: "Lluvia moderada a fuerte" },
+    { date: "2026-12-01", short: "Mar 1", label: "Día más intenso", peak: true },
+    { date: "2026-12-02", short: "Mié 2", label: "Lluvia moderada a fuerte" },
+  ],
+  forecast: [
+    { icon: "cloud", value: "Moderadas a intensas", label: "Lluvia del lunes 30 al miércoles 2" },
+    { icon: "wind", value: "Hasta 90 km/h", label: "Rachas de viento" },
+    { icon: "wave", value: "Hasta 4.5 m", label: "Oleaje en la costa del Pacífico" },
+    { icon: "snow", value: "Posible", label: "Nieve o aguanieve en zonas serranas" },
+  ],
+  actions: [
+    "No cruces calles ni arroyos con agua, aunque parezca poca: la corriente puede arrastrar personas y carros",
+    "Amarra o mete lo que el viento pueda tirar: macetas, láminas, lonas y botes",
+    "Protege del frío a quien más lo necesita: bebés, personas mayores y quien vive en la calle",
+    "Infórmate solo por canales oficiales y comparte este aviso con tu familia",
+  ],
+  sheltersUrl: "https://difbc.rf.gd/albergues.php",
+  whatsapp: "686 245 7691",
+};
+
 // Verificado el 7 de noviembre de 2026 en los sitios oficiales enlazados.
 // Fuentes y notas: docs/investigacion-tijuana.md
 export const emergency = {
@@ -346,6 +378,14 @@ export const emergency = {
       lat: 32.4656572,
       lng: -116.8872061,
       mapUrl: "https://maps.app.goo.gl/HC36p38VdyGNGhjf9",
+    },
+    // Mapa de albergues de DIF BC (29/11/2026): no publica la dirección, solo su punto en Google Maps
+    {
+      name: "Santuario Migrante DIF",
+      address: "",
+      lat: 32.5173145,
+      lng: -116.9624834,
+      mapUrl: "https://maps.app.goo.gl/4Fsi3LpKyhstX86M9",
     },
   ],
   riskMapUrl:

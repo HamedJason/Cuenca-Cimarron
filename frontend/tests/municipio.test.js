@@ -134,7 +134,7 @@ describe("Datos por municipio", () => {
   });
   it("refugios de octubre de 2026 en los otros municipios, sin coordenadas inventadas", () => {
     const counts = Object.fromEntries(municipios.map((m) => [m.id, m.refugios?.length ?? 0]));
-    expect(counts).toEqual({ tijuana: 0, rosarito: 3, tecate: 4, ensenada: 3, mexicali: 6, "san-quintin": 19, "san-felipe": 3 });
+    expect(counts).toEqual({ tijuana: 0, rosarito: 3, tecate: 4, ensenada: 4, mexicali: 11, "san-quintin": 22, "san-felipe": 7 });
     // Los puntos caen dentro de su municipio. Los aproximados son el poblado o la calle
     const puntos = {};
     for (const m of municipios) for (const r of m.refugios ?? []) {
@@ -146,9 +146,12 @@ describe("Datos por municipio", () => {
       expect(r.lng).toBeLessThanOrEqual(este);
       puntos[m.id] = (puntos[m.id] ?? 0) + 1;
     }
-    expect(puntos).toEqual({ rosarito: 2, tecate: 2, ensenada: 3, mexicali: 6, "san-quintin": 17, "san-felipe": 2 });
+    expect(puntos).toEqual({ rosarito: 2, tecate: 2, ensenada: 4, mexicali: 11, "san-quintin": 19, "san-felipe": 6 });
     expect(buscarMunicipio("san-felipe").refugios.find((r) => r.name === "Escuela Primaria Jaime Nuño").aprox).toBeUndefined();
     expect(buscarMunicipio("san-felipe").refugios.find((r) => r.name === "Salón Social Ejidal Plan Nacional Agrario").aprox).toBe(true);
+    // Los del mapa de DIF BC llevan su enlace de Google Maps
+    expect(buscarMunicipio("mexicali").refugios.filter((r) => r.mapUrl)).toHaveLength(5);
+    expect(buscarMunicipio("san-quintin").refugios.find((r) => r.name === "Primaria Padre Salvatierra").lat).toBeUndefined();
     // Los de Tijuana sí tienen punto en el mapa
     expect(emergency.shelters.every((r) => r.lat && r.lng)).toBe(true);
   });

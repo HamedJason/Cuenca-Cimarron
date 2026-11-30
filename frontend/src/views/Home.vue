@@ -9,7 +9,8 @@ import StationsMap from "../components/StationsMap.vue";
 import ShelterMap from "../components/ShelterMap.vue";
 import MascotGuide from "../components/MascotGuide.vue";
 import FollowSection from "../components/FollowSection.vue";
-import { emergency, games, advice } from "../data";
+import WeatherAlert from "../components/WeatherAlert.vue";
+import { emergency, games, advice, weatherAlert } from "../data";
 import { esTijuana, estacionesDe, telefono, textos } from "../municipios";
 import { municipioActual as muni } from "../composables/useMunicipio";
 // Lo que cambia según el municipio elegido (useMunicipio). Sin elegir, es Tijuana.
@@ -214,6 +215,7 @@ const stationMapHref = (item) =>
 </script>
 <template>
   <div class="home">
+    <WeatherAlert />
     <section class="purpose-hero cc-watermark" aria-labelledby="titulo-proposito">
       <div class="wrap purpose-row">
         <div class="purpose-text">
@@ -411,8 +413,9 @@ const stationMapHref = (item) =>
             911
           </p>
           <p v-else-if="shelterList.length" class="section-note">
-            Se usaron como refugio en octubre de 2026. Antes de ir llama al
-            <a href="tel:911">911</a> para saber si está abierto
+            Se usaron como refugio en octubre de 2026 o están en el mapa de DIF
+            BC. Antes de ir llama al <a href="tel:911">911</a> para saber si
+            está abierto
           </p>
           <p v-else class="section-note">
             Aún no tenemos los refugios de {{ muni.nombre }}. Si tienes que salir
@@ -468,6 +471,13 @@ const stationMapHref = (item) =>
             target="_blank"
             rel="noopener"
             >Buscador de refugios de CENAPRED</a
+          >
+          <a
+            class="text-link"
+            :href="weatherAlert.sheltersUrl"
+            target="_blank"
+            rel="noopener"
+            >Mapa de albergues de DIF BC</a
           >
           <p v-if="!tijuana && !muni.atlas" class="section-note">
             Todavía no tenemos un mapa de riesgo de {{ muni.nombre }} que se pueda abrir en el celular

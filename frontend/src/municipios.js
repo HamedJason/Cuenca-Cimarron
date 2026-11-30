@@ -167,6 +167,7 @@ export const municipios = [
       },
     ],
     // Se usaron como refugio en octubre de 2026 (ZETA, 29/10/2026). No prueba que estén abiertos hoy.
+    // Los que traen mapUrl salen del mapa de albergues de DIF BC (29/11/2026), con su punto.
     // Coordenadas: docs/refugios-coordenadas.md (aprox: true es el poblado o la calle, no el edificio)
     // Primo Tapia: el listado dice "Cipriano Portugal 23612" y no se sabe si es número o código postal.
     refugios: [
@@ -399,11 +400,13 @@ export const municipios = [
       },
     ],
     // Se usaron como refugio en octubre de 2026 (ZETA, 29/10/2026). No prueba que estén abiertos hoy.
+    // Los que traen mapUrl salen del mapa de albergues de DIF BC (29/11/2026), con su punto.
     // Coordenadas: docs/refugios-coordenadas.md (aprox: true es el poblado o la calle, no el edificio)
     refugios: [
       { name: "CDC DIF Floresta", address: "Av. Floresta 330, col. Obrera", lat: 31.861532, lng: -116.61588, aprox: true },
       { name: "CDC DIF Maneadero", address: "El Maneadero Parte Baja, Rodolfo Sánchez Taboada, C.P. 22790", lat: 31.721094, lng: -116.570967, aprox: true },
       { name: "Gimnasio de la Colonia Hidalgo, CART Ensenada", address: "Av. Diamante 2004, col. Hidalgo", lat: 31.858396, lng: -116.586551, aprox: true },
+      { name: "Salón Social del Comisariado Ejidal de Chapultepec", address: "Av. Gral. Lázaro Cárdenas 211, Chapultepec", lat: 31.7814595, lng: -116.5993406, mapUrl: "https://maps.app.goo.gl/1FZXu7ijW1gjEzYq9" },
     ],
     // Riesgos naturales (consulta del 27/11/2026). Sin temporada cuando la fuente no la da.
     riesgos: [
@@ -535,6 +538,7 @@ export const municipios = [
       },
     ],
     // Se usaron como refugio en octubre de 2026 (ZETA, 29/10/2026). No prueba que estén abiertos hoy.
+    // Los que traen mapUrl salen del mapa de albergues de DIF BC (29/11/2026), con su punto.
     // Coordenadas: docs/refugios-coordenadas.md (aprox: true es el poblado o la calle, no el edificio)
     refugios: [
       { name: "Punto Eco DIF BC", address: "Parque Vicente Guerrero, Blvd. Adolfo López Mateos y Alfonso Esquer Sandez s/n, col. Industrial", lat: 32.654605, lng: -115.472372 },
@@ -543,6 +547,11 @@ export const municipios = [
       { name: "CDHI Delta-Oaxaca", address: "Av. Lázaro Cárdenas s/n, Estación Delta, Valle de Mexicali", lat: 32.353675, lng: -115.187105, aprox: true },
       { name: "CDHI Carranza", address: "Calle Hipólito Rentería entre General Gil Dardo Magaña y Av. Valentín Gómez, Valle de Mexicali", lat: 32.232222, lng: -115.167316, aprox: true },
       { name: "Salón Ejidal del Ejido Nayarit", address: "Blvd. Lázaro Cárdenas frente al parque del Ejido Nayarit, Valle de Mexicali", lat: 32.583326, lng: -115.44257, aprox: true },
+      { name: "CDC Guadalupe Victoria (km 43)", address: "Calle de las Orquídeas y Vicente Guerrero s/n, Guadalupe Victoria", lat: 32.2875982, lng: -115.1027085, mapUrl: "https://maps.app.goo.gl/TeDJwmJN4iAvm2xS7" },
+      { name: "CDC Melchor Ocampo", address: "Río Presidio, col. Lázaro Cárdenas", lat: 32.6212115, lng: -115.4231899, mapUrl: "https://maps.app.goo.gl/PJa6R6NTYkdaURmYA" },
+      { name: "CDC Michoacán de Ocampo", address: "Carretera Estatal 2 s/n, Ejido Michoacán de Ocampo", lat: 32.4615139, lng: -115.3004415, mapUrl: "https://maps.app.goo.gl/zisvFhr69cjkGaeJ8" },
+      { name: "CDC Santa Isabel", address: "Calle del Sol y Urano, col. Santa Isabel", lat: 32.6289873, lng: -115.5760305, mapUrl: "https://maps.app.goo.gl/gfV749PSs7EC6rhX8" },
+      { name: "Unidad Deportiva y Sala de Usos Múltiples Bellavista", address: "Av. Celaya, col. Bellavista", lat: 32.653038, lng: -115.4812062, mapUrl: "https://maps.app.goo.gl/F59JxBK7EU6dM1ZX7" },
     ],
     // Riesgos naturales (consulta del 27/11/2026). Sin temporada cuando la fuente no la da.
     riesgos: [
@@ -650,12 +659,13 @@ export const municipios = [
       },
     ],
     // Se usaron como refugio en octubre de 2026 (ZETA, 29/10/2026). No prueba que estén abiertos hoy.
+    // Los que traen mapUrl salen del mapa de albergues de DIF BC (29/11/2026), con su punto.
     // Coordenadas: docs/refugios-coordenadas.md (aprox: true es el poblado o la calle, no el edificio)
     refugios: [
       { name: "Delegación Camalú, Escuela Secundaria 105", address: "Av. Emiliano Zapata, Camalú", lat: 30.840079, lng: -116.064194 },
       { name: "Iglesia Monte Horeb", address: "Av. Paralelo 28 núm. 27" },
       { name: "Delegación Vicente Guerrero, Iglesia La Misión", address: "Calle Vicente Guerrero, Vicente Guerrero", lat: 30.730048, lng: -115.988224, aprox: true },
-      { name: "Delegación San Quintín, Iglesia Metodista", address: "Poblado El Papalote", lat: 30.470764, lng: -115.917998, aprox: true },
+      { name: "Delegación San Quintín, Iglesia Corazón Ferviente (antes Metodista)", address: "Poblado El Papalote", lat: 30.470764, lng: -115.917998, aprox: true },
       { name: "Delegación El Rosario, Salón DIF", address: "El Rosario de Abajo, col. Los Duarte", lat: 30.05877, lng: -115.724921, aprox: true },
       { name: "Asociación Pesquera Regasa Núm. 2 SPR de RL", address: "El Rosario de Abajo, col. Los Duarte", lat: 30.05877, lng: -115.724921, aprox: true },
       { name: "CEMSAD del Rosario", address: "El Rosario de Arriba, col. Misión", lat: 30.059378, lng: -115.726678 },
@@ -671,6 +681,10 @@ export const municipios = [
       { name: "Primaria Benito Juárez", address: "Poblado Bahía de los Ángeles", lat: 28.947209, lng: -113.560397 },
       { name: "Salón Ejidal Tierra y Libertad", address: "Poblado Bahía de los Ángeles", lat: 28.949451, lng: -113.561039, aprox: true },
       { name: "Delegación El Mármol, Escuela Primaria Revolución", address: "Cataviña", lat: 29.733315, lng: -114.719171 },
+      { name: "Los Olivos", address: "Camino hacia Molino Viejo, El Rosario", lat: 30.0383618, lng: -115.7441247, mapUrl: "https://maps.app.goo.gl/39UPj3cm5UYnMjLeA" },
+      { name: "Primaria Maestro José Vasconcelos", address: "Ejido Nuevo Uruapan, El Rosario", lat: 30.0707046, lng: -115.7182705, mapUrl: "https://maps.app.goo.gl/mFhuWs5GyrYsHjv18" },
+      // Sin punto: DIF dice El Rosario de Abajo pero su punto cae en Bahía de los Ángeles
+      { name: "Primaria Padre Salvatierra", address: "El Rosario de Abajo" },
     ],
     // Riesgos naturales (consulta del 27/11/2026). Sin temporada cuando la fuente no la da.
     riesgos: [
@@ -783,11 +797,16 @@ export const municipios = [
       },
     ],
     // Se usaron como refugio en octubre de 2026 (ZETA, 29/10/2026). No prueba que estén abiertos hoy.
+    // Los que traen mapUrl salen del mapa de albergues de DIF BC (29/11/2026), con su punto.
     // Coordenadas: docs/refugios-coordenadas.md (aprox: true es el poblado o la calle, no el edificio)
     refugios: [
       { name: "Salón Social Ejidal Plan Nacional Agrario", address: "Calle Independencia M. 25", lat: 31.081313, lng: -114.888239, aprox: true },
       { name: "COBACH Plantel San Felipe", address: "Calle de los Pinos 601" },
       { name: "Escuela Primaria Jaime Nuño", address: "Calle Acapulco 69", lat: 31.026102, lng: -114.835333 },
+      { name: "Casa de la Cultura (DIDAC)", address: "Calzada Chetumal s/n, col. Los Arcos", lat: 31.028363, lng: -114.8506991, mapUrl: "https://maps.app.goo.gl/ViDhwMs4AZW9DLpd8" },
+      { name: "DIF Municipal San Felipe", address: "Calle Naranjos esq. Isla de Mindanao s/n", lat: 31.0330237, lng: -114.8522078, mapUrl: "https://maps.app.goo.gl/4S8TaHEoAxQtWAaP7" },
+      { name: "Escuela Primaria Jesús Reyes Heroles", address: "Ejido Delicias", lat: 30.8073514, lng: -114.7408705, mapUrl: "https://maps.app.goo.gl/ZPxXor7A8CtHxDe97" },
+      { name: "Salón Social Ejido Matomi", address: "Ejido Matomi", lat: 30.4572881, lng: -115.0831037, mapUrl: "https://maps.app.goo.gl/HxCg3fmfHfWqsA318" },
     ],
     // Riesgos naturales (consulta del 27/11/2026). Sin temporada cuando la fuente no la da.
     riesgos: [

@@ -80,13 +80,38 @@ Las búsquedas en OpenStreetMap (Nominatim) se hicieron de una en una, con más 
 | COBACH Plantel San Felipe | Calle de los Pinos 601 | Sin punto | No se encontró un punto confiable |
 | Escuela Primaria Jaime Nuño | Calle Acapulco 69 | 31.026102, -114.835333 (exacta) | Primaria Jaime Nuño, catálogo SEP |
 
+## Agregados del mapa de albergues de DIF BC
+
+Consulta del 29 de noviembre de 2026 en https://difbc.rf.gd/albergues.php, la liga que compartió la gobernadora para el aviso de lluvias del 30 de noviembre al 2 de diciembre. Se agregaron los que no estaban en el sitio. El punto es el que publica DIF en su mapa (el de su enlace de Google Maps), y cada uno lleva ese enlace en `mapUrl` para "Cómo llegar".
+
+| Municipio | Refugio | Dirección | Punto |
+| --- | --- | --- | --- |
+| Tijuana | Santuario Migrante DIF | DIF no publica la dirección | 32.5173145, -116.9624834 |
+| Ensenada | Salón Social del Comisariado Ejidal de Chapultepec | Av. Gral. Lázaro Cárdenas 211, Chapultepec | 31.7814595, -116.5993406 |
+| Mexicali | CDC Guadalupe Victoria (km 43) | Calle de las Orquídeas y Vicente Guerrero s/n | 32.2875982, -115.1027085 |
+| Mexicali | CDC Melchor Ocampo | Río Presidio, col. Lázaro Cárdenas | 32.6212115, -115.4231899 |
+| Mexicali | CDC Michoacán de Ocampo | Carretera Estatal 2 s/n, Ejido Michoacán de Ocampo | 32.4615139, -115.3004415 |
+| Mexicali | CDC Santa Isabel | Calle del Sol y Urano, col. Santa Isabel | 32.6289873, -115.5760305 |
+| Mexicali | Unidad Deportiva y Sala de Usos Múltiples Bellavista | Av. Celaya, col. Bellavista | 32.653038, -115.4812062 |
+| San Quintín | Los Olivos | Camino hacia Molino Viejo, El Rosario | 30.0383618, -115.7441247 |
+| San Quintín | Primaria Maestro José Vasconcelos | Ejido Nuevo Uruapan, El Rosario | 30.0707046, -115.7182705 |
+| San Quintín | Primaria Padre Salvatierra | El Rosario de Abajo | Sin punto: el de DIF (28.96, -113.57) cae en Bahía de los Ángeles, no en El Rosario |
+| San Felipe | Casa de la Cultura (DIDAC) | Calzada Chetumal s/n, col. Los Arcos | 31.028363, -114.8506991 |
+| San Felipe | DIF Municipal San Felipe | Calle Naranjos esq. Isla de Mindanao s/n | 31.0330237, -114.8522078 |
+| San Felipe | Escuela Primaria Jesús Reyes Heroles | Ejido Delicias | 30.8073514, -114.7408705 |
+| San Felipe | Salón Social Ejido Matomi | Ejido Matomi | 30.4572881, -115.0831037 |
+
+Ya estaban en el sitio con otro nombre: CAIFAM (aquí "Albergue Mariano Matamoros (DIF BC)") y Club de la Alegría de Tecate (aquí "Salón Ejidal DIF Tecate"). La Iglesia Metodista de El Papalote ahora se llama Iglesia Corazón Ferviente; se cambió el nombre.
+
 ## Resumen
+
+Incluye los agregados de DIF BC, contados como exactos.
 
 | Municipio | Exactas | Aproximadas | Sin punto |
 | --- | --- | --- | --- |
 | Playas de Rosarito | 0 | 2 | 1 |
 | Tecate | 0 | 2 | 2 |
-| Ensenada | 0 | 3 | 0 |
-| Mexicali | 1 | 5 | 0 |
-| San Quintín | 9 | 8 | 2 |
-| San Felipe | 1 | 1 | 1 |
+| Ensenada | 1 | 3 | 0 |
+| Mexicali | 6 | 5 | 0 |
+| San Quintín | 11 | 8 | 3 |
+| San Felipe | 5 | 1 | 1 |
