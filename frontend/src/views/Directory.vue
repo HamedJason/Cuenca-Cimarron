@@ -89,9 +89,12 @@ const rows = computed(() =>
     })
     .filter(Boolean),
 );
-const fireStations = computed(() => estacionesDe(muni.value, emergency.fireStations).filter((item) => item.phone));
+// Las oficinas (office) ya salen arriba en su tarjeta, aquí solo van las estaciones
+const fireStations = computed(() =>
+  estacionesDe(muni.value, emergency.fireStations).filter((item) => item.phone && !item.office),
+);
 const policeStations = computed(() =>
-  estacionesDe(muni.value, emergency.policeStations).filter((item) => item.phones?.length),
+  estacionesDe(muni.value, emergency.policeStations).filter((item) => item.phones?.length && !item.office),
 );
 const officialLinks = computed(() => muni.value.enlaces);
 </script>

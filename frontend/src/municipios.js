@@ -113,7 +113,7 @@ export const municipios = [
       label: "Atlas de Riesgos Naturales del IMPLAN",
       nota: "Es de 2015",
     },
-    // Las estaciones de data.js no tienen teléfono propio publicado: no se les asigna ninguno.
+    // Los teléfonos de cada estación están en data.js (fireStations, policeStations, redCrossStations).
     telefonos: telefonos({
       proteccionCivil: {
         numeros: ["661 613 1145"],

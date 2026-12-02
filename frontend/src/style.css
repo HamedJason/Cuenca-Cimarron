@@ -6556,6 +6556,73 @@ button.prep-card {
   font-weight: 700;
   color: #a83200;
 }
+/* Municipio sin lugares para el filtro elegido: dibujo, aviso y el 911 grande */
+.place-empty {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 24px 20px 28px;
+  border: 3px solid var(--uabc-green);
+  border-radius: var(--radius-card);
+  background: var(--green-tint);
+  text-align: center;
+}
+.place-empty-art {
+  width: 132px;
+  height: auto;
+}
+.place-empty h3 {
+  max-width: 26ch;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 28px;
+  line-height: 1.1;
+  color: var(--title);
+}
+.place-empty p {
+  max-width: 34ch;
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+.place-empty-call {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 60px;
+  padding: 0 34px;
+  border: 3px solid #4a1500;
+  border-radius: 999px;
+  background: #d7192d;
+  box-shadow: 0 5px 0 #4a1500;
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 34px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.place-empty-call:hover {
+  background: #b5121f;
+  color: #fff;
+}
+.place-empty-call:active {
+  box-shadow: 0 2px 0 #4a1500;
+  transform: translateY(3px);
+}
+@media (max-width: 760px) {
+  .place-empty h3 {
+    font-size: 24px;
+  }
+  .place-empty-call {
+    width: 100%;
+    max-width: 260px;
+    justify-content: center;
+  }
+}
+.station-note {
+  font-size: 14px;
+  font-weight: 700;
+  color: #7a2400;
+}
 .station-list {
   display: grid;
   gap: 10px;
@@ -6632,13 +6699,15 @@ button.prep-card {
   background: #a83200;
   color: #fff;
 }
-/* Sin teléfono propio: se ofrece el de la Central y se dice claramente. */
+/* Sin teléfono propio: se ofrece el de la Central o el 911 y se dice claramente.
+   El aviso va en su propia línea y el botón mide lo mismo que los otros teléfonos,
+   junto a "Cómo llegar". */
 .station-central-call {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  display: contents;
 }
 .station-central-call small {
+  flex: 1 0 100%;
+  margin-bottom: -4px;
   font-size: 13px;
   font-weight: 700;
   color: #7a2400;
@@ -7195,7 +7264,7 @@ html.splash-open {
 :root[data-theme="dark"] .fc-red { background: #46262a; color: #f2a3aa; }
 /* Bomberos: franja y estaciones en café oscuro; el fueguito no cambia */
 :root[data-theme="dark"] .band-fire { background: #4a1a2c; color: #fff; }
-:root[data-theme="dark"] :is(.station-info strong, .station-central-call small, .map-pop strong, .map-pop small) { color: #f2b79a; }
+:root[data-theme="dark"] :is(.station-info strong, .station-central-call small, .station-note, .map-pop strong, .map-pop small) { color: #f2b79a; }
 :root[data-theme="dark"] :is(.station-call, .station-empty a, .map-pop .map-pop-call) { color: #f8c6ad; }
 :root[data-theme="dark"] .station-911 { color: #f2a3aa; }
 :root[data-theme="dark"] .station-card.is-central { background: #3d2e27; }

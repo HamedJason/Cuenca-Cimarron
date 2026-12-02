@@ -126,11 +126,11 @@ describe("Datos por municipio", () => {
   });
   it("las estaciones sin city son de Tijuana", () => {
     const rosarito = estacionesDe(buscarMunicipio("rosarito"), emergency.fireStations);
-    expect(rosarito.map((s) => s.id)).toEqual(["rosarito-bomberos-centro"]);
+    expect(rosarito.map((s) => s.id)).toEqual(["rosarito-bomberos-centro", "rosarito-bomberos-2", "rosarito-pc-bomberos"]);
     const tijuana = estacionesDe(buscarMunicipio("tijuana"), emergency.fireStations);
     expect(tijuana.some((s) => s.city)).toBe(false);
     expect(tijuana.length).toBeGreaterThan(10);
-    expect(estacionesDe(buscarMunicipio("mexicali"), emergency.policeStations)).toEqual([]);
+    expect(estacionesDe(buscarMunicipio("san-quintin"), emergency.policeStations)).toEqual([]);
   });
   it("refugios de octubre de 2026 en los otros municipios, sin coordenadas inventadas", () => {
     const counts = Object.fromEntries(municipios.map((m) => [m.id, m.refugios?.length ?? 0]));
@@ -155,17 +155,44 @@ describe("Datos por municipio", () => {
     // Los de Tijuana sí tienen punto en el mapa
     expect(emergency.shelters.every((r) => r.lat && r.lng)).toBe(true);
   });
-  it("estaciones de bomberos de otros municipios con teléfono y sin punto en el mapa", () => {
+  it("estaciones de bomberos de otros municipios con su teléfono", () => {
     const mxl = estacionesDe(buscarMunicipio("mexicali"), emergency.fireStations);
     expect(mxl).toHaveLength(9);
     expect(mxl[0]).toMatchObject({ name: "Central de Bomberos", phone: "686 561 8212" });
     expect(estacionesDe(buscarMunicipio("ensenada"), emergency.fireStations)).toHaveLength(3);
-    expect(estacionesDe(buscarMunicipio("tecate"), emergency.fireStations).map((s) => s.phone)).toEqual(["665 654 1711"]);
+    expect(estacionesDe(buscarMunicipio("tecate"), emergency.fireStations).map((s) => s.phone)).toEqual(["665 654 1711", undefined, undefined]);
     expect(estacionesDe(buscarMunicipio("san-felipe"), emergency.fireStations)[0].address).toBe("Av. Mar Blanco 759");
-    for (const st of emergency.fireStations.filter((s) => s.city && s.city !== "Rosarito")) {
-      expect(st.phone).toBeTruthy();
-      expect(st.lat).toBeUndefined();
+  });
+  it("solo llevan punto en el mapa los lugares con ubicación confirmada y caen en su municipio", () => {
+    const todos = [...emergency.fireStations, ...emergency.policeStations, ...emergency.redCrossStations].filter(
+      (s) => s.city && s.city !== "Rosarito",
+    );
+    expect(todos.filter((s) => s.lat).map((s) => s.id)).toEqual([
+      "mexicali-1",
+      "mexicali-3",
+      "mexicali-5",
+      "ensenada-centro",
+      "tecate-club-rotario",
+      "mexicali-seguridad",
+      "cruz-roja-tecate",
+    ]);
+    for (const m of municipios) {
+      const [oeste, norte, este, sur] = m.caja;
+      for (const lista of [emergency.fireStations, emergency.policeStations, emergency.redCrossStations]) {
+        for (const s of estacionesDe(m, lista).filter((item) => item.lat)) {
+          expect(s.lat).toBeGreaterThanOrEqual(sur);
+          expect(s.lat).toBeLessThanOrEqual(norte);
+          expect(s.lng).toBeGreaterThanOrEqual(oeste);
+          expect(s.lng).toBeLessThanOrEqual(este);
+        }
+      }
     }
+  });
+  it("San Quintín solo tiene la Cruz Roja, con aviso de que el número es de 2020", () => {
+    const sq = buscarMunicipio("san-quintin");
+    expect(estacionesDe(sq, emergency.fireStations)).toEqual([]);
+    expect(estacionesDe(sq, emergency.policeStations)).toEqual([]);
+    expect(estacionesDe(sq, emergency.redCrossStations)[0].note).toMatch(/2020/);
   });
   it("cada municipio muestra sus 3 riesgos más significativos en orden", () => {
     const tipos = (id) => riesgosDe(buscarMunicipio(id)).map((r) => r.tipo);
@@ -269,8 +296,11 @@ describe("Directorio por municipio", () => {
     const { default: Directory } = await import("../src/views/Directory.vue");
     const text = mount(Directory).text();
     expect(text).toContain("Protección Civil y Bomberos Rosarito");
-    // Ninguna tarjeta sola de "Bomberos Rosarito"
-    expect(text.split("Bomberos Rosarito").length).toBe(text.split("Protección Civil y Bomberos Rosarito").length);
+    // Ninguna tarjeta sola de "Bomberos Rosarito" (las estaciones van aparte, en su lista)
+    const cards = text.split("Bomberos Rosarito, Estación").join("");
+    expect(cards.split("Bomberos Rosarito").length).toBe(cards.split("Protección Civil y Bomberos Rosarito").length);
+    expect(text).toContain("661 612 7654");
+    expect(text).not.toContain("Dirección de Protección Civil y Bomberos");
     expect(text).toContain("IMMUJER");
   });
   it("en Tijuana salen sus números", async () => {

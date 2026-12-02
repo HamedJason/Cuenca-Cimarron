@@ -175,6 +175,23 @@ const stations = computed(() => {
   return list;
 });
 const centralPhone = emergency.fireStations[0].phone;
+// Ejemplos del buscador con colonias del municipio elegido
+const searchExample = computed(() => {
+  if (tijuana.value) return "Por ejemplo: La Mesa, Playas, Otay, 8";
+  const areas = [...new Set(places.value.map((item) => item.area?.split(",")[0].trim()).filter((area) => area && area !== muni.value.nombre))];
+  return areas.length ? `Por ejemplo: ${areas.slice(0, 2).join(", ")}` : "Busca por nombre";
+});
+// Sin lugares para el filtro elegido (y sin búsqueda escrita): se muestra el aviso con el 911
+const emptyKind = {
+  all: "estaciones",
+  fire: "estaciones de bomberos",
+  police: "estaciones de policía",
+  redcross: "bases de la Cruz Roja",
+};
+const noPlaces = computed(
+  () =>
+    !places.value.some((item) => stationKind.value === "all" || item.kind === stationKind.value),
+);
 // En municipios sin ubicaciones en el mapa solo se muestra la lista
 const hasPoints = computed(() => stations.value.some((item) => item.lat));
 function openStations(kind = "all") {
@@ -204,12 +221,15 @@ function locate() {
     { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 },
   );
 }
+// Sin dirección se busca por nombre, con "Bomberos" o "Policía" si el nombre no lo dice
+const withKind = (item) =>
+  plain(item.name).includes(plain(kindLabel[item.kind])) ? item.name : `${kindLabel[item.kind]} ${item.name}`;
 const stationMapHref = (item) =>
   `https://www.google.com/maps/search/?api=1&query=${
     item.lat
       ? `${item.lat},${item.lng}`
       : encodeURIComponent(
-          [item.address ? "" : item.name, item.address, item.area, `${item.city ?? "Tijuana"}, B.C.`].filter(Boolean).join(", "),
+          [item.address ? "" : withKind(item), item.address, item.area, `${item.city ?? "Tijuana"}, B.C.`].filter(Boolean).join(", "),
         )
   }`;
 </script>
@@ -784,6 +804,7 @@ const stationMapHref = (item) =>
         :here="here"
       />
       <p v-if="hasPoints" class="station-map-hint">Toca un punto para ver su teléfono y cómo llegar</p>
+      <template v-if="!noPlaces">
       <label for="buscar-estacion" class="field-label"
         >Busca por colonia, delegación o número de estación</label
       >
@@ -792,10 +813,26 @@ const stationMapHref = (item) =>
         v-model="stationQuery"
         class="station-search"
         type="search"
-        :placeholder="tijuana ? 'Por ejemplo: La Mesa, Playas, Otay, 8' : 'Por ejemplo: Centro'"
+        :placeholder="searchExample"
         autocomplete="off"
       />
-      <p v-if="!stations.length" class="station-empty" role="status">
+      </template>
+      <div v-if="noPlaces" class="place-empty" role="status">
+        <svg class="place-empty-art" viewBox="0 0 120 100" aria-hidden="true">
+          <path d="M14 26 42 16l36 12 28-10v58l-28 10-36-12-28 10Z" fill="#fff7d6" stroke="#4a1500" stroke-width="3.5" stroke-linejoin="round" />
+          <path d="M42 16v58M78 28v58" fill="none" stroke="#4a1500" stroke-width="3" stroke-linejoin="round" />
+          <path d="M22 50c8-6 14 4 22-2M84 44c6 4 10-2 16 2" fill="none" stroke="#4e8c3a" stroke-width="3" stroke-linecap="round" />
+          <path d="M60 8c-11 0-19 8-19 18 0 13 19 32 19 32s19-19 19-32c0-10-8-18-19-18Z" fill="#00723f" stroke="#4a1500" stroke-width="3.5" stroke-linejoin="round" />
+          <path d="M55 22a5.5 5.5 0 1 1 7.5 5c-2 .8-2.5 2-2.5 4" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" />
+          <circle cx="60" cy="37" r="2.4" fill="#fff" />
+        </svg>
+        <h3>Aún no tenemos {{ emptyKind[stationKind] }} de {{ muni.nombre }} en el mapa</h3>
+        <p>Si hay una emergencia llama al 911, ellos mandan la ayuda</p>
+        <a class="place-empty-call cta" href="tel:911" aria-label="Llamar al 911"
+          ><Icon name="phone" :size="28" /> 911</a
+        >
+      </div>
+      <p v-else-if="!stations.length" class="station-empty" role="status">
         No encontramos esa colonia. Prueba con otra o llama al
         <a href="tel:911">911</a>
       </p>
@@ -825,6 +862,7 @@ const stationMapHref = (item) =>
             ><span v-if="item.address" class="station-address">{{
               item.address
             }}</span
+            ><span v-if="item.note" class="station-note">{{ item.note }}</span
             ><span v-if="item.km != null" class="station-distance">{{
               formatKm(item.km)
             }}</span></span

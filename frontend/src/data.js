@@ -246,28 +246,36 @@ export const emergency = {
     { id: "forestal", name: "Estación Forestal", lat: 32.461893, lng: -116.880513 },
     { id: "campo-de-entrenamiento", name: "Campo de Entrenamiento", lat: 32.458231, lng: -116.820471 },
     // Rosarito: ubicación de OpenStreetMap (revisada el 16 de noviembre de 2026).
-    // Bomberos de Rosarito no publica teléfonos por estación: se pide por el 911.
-    // También tiene una estación en la colonia Morelos, sin ubicación publicada.
-    { id: "rosarito-bomberos-centro", city: "Rosarito", name: "Bomberos Rosarito, Estación Centro", area: "Zona Centro, Rosarito", address: "Calle Mar del Norte, junto a la Cruz Roja", lat: 32.342011, lng: -117.056078 },
-    // Otros municipios, sin ubicación en el mapa (salen en la lista con "Cómo llegar" por dirección).
+    // La estación del centro es la Central (El Imparcial, junio de 2026). La Estación 2 no tiene
+    // ubicación publicada.
+    { id: "rosarito-bomberos-centro", city: "Rosarito", name: "Bomberos Rosarito, Estación Central", area: "Zona Centro, Rosarito", address: "Calle Mar del Norte, junto a la Cruz Roja", phone: "661 612 7654", lat: 32.342011, lng: -117.056078 },
+    { id: "rosarito-bomberos-2", city: "Rosarito", name: "Bomberos Rosarito, Estación 2", phone: "661 612 0415" },
+    { id: "rosarito-pc-bomberos", city: "Rosarito", office: true, name: "Dirección de Protección Civil y Bomberos", note: "Oficina", phone: "661 613 1145" },
+    // Otros municipios. Teléfonos y domicilios del directorio de emergencias por municipio
+    // (sitios de los ayuntamientos y del Estado, consulta del 27 de noviembre de 2026).
     // Mexicali: anexo municipal de 2024 con el directorio de estaciones (págs. 12 y 13)
     // https://www.mexicali.gob.mx/transparencia/administracion/licitaciones/2024/pdf/CONTRATOFUMIGACION6982150.pdf
     // Ensenada y Tecate: guía de Educación BC 2025. San Felipe: directorio general del Ayuntamiento.
+    // Ubicaciones de OpenStreetMap (revisadas el 1 de diciembre de 2026), solo las que coinciden en
+    // nombre o calle con el domicilio publicado. Las demás salen en la lista sin punto en el mapa
+    // y "Cómo llegar" busca por dirección.
     // Son teléfonos publicados, no se llamó a ninguno. En una emergencia se marca al 911.
     { id: "mexicali-central", city: "Mexicali", name: "Central de Bomberos", address: "Blvd. Lázaro Cárdenas 1601", phone: "686 561 8212" },
-    { id: "mexicali-1", city: "Mexicali", name: "Estación 1", area: "Parque Vicente Guerrero", address: "Alfonso Esquer Sandez s/n", phone: "686 554 6450" },
+    { id: "mexicali-1", city: "Mexicali", name: "Estación 1", area: "Parque Vicente Guerrero", address: "Alfonso Esquer Sandez s/n", phone: "686 554 6450", lat: 32.652157, lng: -115.471852 },
     { id: "mexicali-2", city: "Mexicali", name: "Estación 2", area: "Pueblo Nuevo", address: "Tuxtla Gutiérrez y Querétaro", phone: "686 554 1188" },
-    { id: "mexicali-3", city: "Mexicali", name: "Estación 3", area: "González Ortega", address: "Calzada Robledo s/n", phone: "686 563 5944" },
+    { id: "mexicali-3", city: "Mexicali", name: "Estación 3", area: "González Ortega", address: "Calzada Robledo s/n", phone: "686 563 5944", lat: 32.587741, lng: -115.400501 },
     { id: "mexicali-4", city: "Mexicali", name: "Estación 4", area: "Independencia", address: "Calzada Independencia y Río Mocorito", phone: "686 566 1555" },
-    { id: "mexicali-5", city: "Mexicali", name: "Estación 5", area: "Col. Baja California", address: "Michoacán y Bahía de los Ángeles", phone: "686 553 2877" },
+    { id: "mexicali-5", city: "Mexicali", name: "Estación 5", area: "Col. Baja California", address: "Michoacán y Bahía de los Ángeles", phone: "686 553 2877", lat: 32.656398, lng: -115.516021 },
     { id: "mexicali-14", city: "Mexicali", name: "Estación 14", area: "Santa Isabel", address: "Prolongación Blvd. Lázaro Cárdenas, col. Los Milagros", phone: "686 563 8300" },
     { id: "mexicali-23", city: "Mexicali", name: "Estación 23", area: "Quintas del Rey", address: "Av. Torino y Puente la Reyna", phone: "686 837 9122" },
     { id: "mexicali-24", city: "Mexicali", name: "Estación 24", area: "Zona noroeste", address: "Imperio Germánico y Frontera Norte, col. Imperial", phone: "686 516 7954" },
-    { id: "ensenada-centro", city: "Ensenada", name: "Estación Centro", area: "Zona Centro", address: "Álvaro Obregón 263", phone: "646 178 2222" },
+    { id: "ensenada-centro", city: "Ensenada", name: "Estación Centro", area: "Zona Centro", address: "Álvaro Obregón 263", phone: "646 178 2222", lat: 31.866804, lng: -116.628662 },
     { id: "ensenada-5", city: "Ensenada", name: "Estación 5", phone: "646 155 9398" },
     { id: "ensenada-san-vicente", city: "Ensenada", name: "Base San Vicente", area: "San Vicente", phone: "646 108 5737" },
     { id: "tecate-central", city: "Tecate", name: "Central de Bomberos", phone: "665 654 1711" },
-    { id: "san-felipe-bomberos", city: "San Felipe", name: "Bomberos San Felipe", area: "Zona Centro", address: "Av. Mar Blanco 759", phone: "686 577 1182" },
+    { id: "tecate-club-rotario", city: "Tecate", name: "Subestación Club Rotario", area: "Benito Juárez", address: "Calle Tercera 11", lat: 32.557909, lng: -116.631838 },
+    { id: "tecate-valle-de-las-palmas", city: "Tecate", name: "Estación Valle de las Palmas", area: "Valle de las Palmas" },
+    { id: "san-felipe-bomberos", city: "San Felipe", name: "Bomberos y Protección Civil San Felipe", area: "Zona Centro", address: "Av. Mar Blanco 759", phone: "686 577 1182" },
   ],
   // Policía municipal: domicilios, teléfonos y ubicaciones de la página
   // "Ubica tu Delegación" de la SSPCM (revisada el 15 de noviembre de 2026).
@@ -289,8 +297,17 @@ export const emergency = {
     // Rosarito: ubicaciones de OpenStreetMap (revisadas el 16 de noviembre de 2026).
     // Desde 2025 la policía de Rosarito la coordina el Estado; no hay teléfonos
     // por delegación publicados, así que se pide por el 911.
-    { id: "rosarito-seguridad", city: "Rosarito", name: "Seguridad Pública de Rosarito", area: "Rosarito", address: "Calle Distrito Federal", lat: 32.362762, lng: -117.051791 },
+    // El conmutador de la Secretaría de Seguridad Ciudadana es del directorio de emergencias
+    // por municipio (consulta del 27 de noviembre de 2026).
+    { id: "rosarito-seguridad", city: "Rosarito", office: true, name: "Secretaría de Seguridad Ciudadana de Rosarito", area: "Rosarito", address: "Calle Distrito Federal", phones: ["661 614 9600"], note: "Conmutador, ext. 4033", lat: 32.362762, lng: -117.051791 },
     { id: "rosarito-policia-centro", city: "Rosarito", name: "Delegación Centro Rosarito", area: "Zona Centro, Rosarito", address: "Blvd. Benito Juárez", lat: 32.341399, lng: -117.056338 },
+    // Otros municipios: directorio de emergencias por municipio (consulta del 27 de noviembre de 2026).
+    // La de Mexicali está en OpenStreetMap sobre Calz. Héctor Terán Terán (revisada el 1 de diciembre
+    // de 2026). Las demás no tienen una ubicación que coincida y salen sin punto en el mapa.
+    { id: "mexicali-seguridad", city: "Mexicali", office: true, name: "Dirección de Seguridad Pública Municipal", address: "Calz. Héctor Terán Terán", phones: ["686 558 1200"], lat: 32.60995, lng: -115.47773 },
+    { id: "ensenada-seguridad", city: "Ensenada", office: true, name: "Dirección de Seguridad Pública", phones: ["646 182 3000"] },
+    { id: "tecate-seguridad", city: "Tecate", office: true, name: "Seguridad Pública y Tránsito", phones: ["665 654 4782"] },
+    { id: "san-felipe-policia", city: "San Felipe", office: true, name: "Policía Municipal San Felipe", phones: ["686 577 1134"] },
   ],
   // Cruz Roja: sede y bases con ubicación en OpenStreetMap (revisadas el 16 de noviembre de 2026).
   // La ambulancia se pide al 911 (es gratis). La Cruz Roja Tijuana también tiene bases en
@@ -305,7 +322,17 @@ export const emergency = {
     { id: "cruz-roja-otay", name: "Cruz Roja, Base Otay", area: "Otay Constituyentes", address: "Calle Las Fuentes y Privada Florencia", lat: 32.529267, lng: -116.953084 },
     { id: "cruz-roja-florido", name: "Cruz Roja, Base El Florido", area: "Hacienda Casa Grande, El Florido", address: "Junto a la Estación 3 de Bomberos", lat: 32.448104, lng: -116.884895 },
     // Rosarito: urgencias 24 horas desde marzo de 2026 (El Imparcial)
-    { id: "cruz-roja-rosarito", city: "Rosarito", name: "Cruz Roja Rosarito, urgencias 24 horas", area: "Zona Centro, Rosarito", address: "Calle René Ortiz Campoy 100", lat: 32.341813, lng: -117.056189 },
+    { id: "cruz-roja-rosarito", city: "Rosarito", name: "Cruz Roja Rosarito, urgencias 24 horas", area: "Zona Centro, Rosarito", address: "Calle René Ortiz Campoy 100", phones: ["661 612 4068"], lat: 32.341813, lng: -117.056189 },
+    // Otros municipios: directorio de emergencias por municipio (consulta del 27 de noviembre de 2026).
+    // Tecate con ubicación de OpenStreetMap (revisada el 1 de diciembre de 2026). Las demás no tienen
+    // una ubicación que coincida y salen sin punto en el mapa.
+    { id: "cruz-roja-mexicali", city: "Mexicali", name: "Cruz Roja Mexicali", phones: ["686 563 6900", "686 563 6901"], note: "El 686 563 6900 es para pedir ambulancia" },
+    { id: "cruz-roja-ensenada-moderna", city: "Ensenada", name: "Cruz Roja Ensenada, Unidad Moderna", area: "Moderna", phones: ["646 174 4585"] },
+    { id: "cruz-roja-ensenada-valle-dorado", city: "Ensenada", name: "Cruz Roja Ensenada, Unidad Valle Dorado", area: "Valle Dorado", phones: ["646 176 7584"] },
+    { id: "cruz-roja-tecate", city: "Tecate", name: "Cruz Roja Tecate", area: "Pro-hogar", address: "Av. Benito Juárez 411", phones: ["665 521 2447"], lat: 32.5722, lng: -116.64156 },
+    { id: "cruz-roja-san-felipe", city: "San Felipe", name: "Cruz Roja San Felipe", phones: ["686 577 1544"] },
+    // San Quintín: el número es de 2020 y no se ha podido confirmar que siga igual.
+    { id: "cruz-roja-san-quintin", city: "San Quintín", name: "Cruz Roja San Quintín", address: "Carretera Transpeninsular km 185", phones: ["616 165 3637"], note: "Número de 2020, puede haber cambiado. En emergencia llama al 911" },
   ],
   notices: [
     {

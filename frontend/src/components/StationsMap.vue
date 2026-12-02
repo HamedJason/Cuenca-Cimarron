@@ -109,7 +109,8 @@ function fitAll() {
   if (!focus.length) return;
   map.fitBounds(
     focus.map((item) => [item.lat, item.lng]),
-    { padding: [32, 32], maxZoom: props.here ? 15 : 14 },
+    // Más espacio arriba (el pin sale hacia arriba de su punto) y a la izquierda (botones + y -)
+    { paddingTopLeft: [56, 64], paddingBottomRight: [40, 24], maxZoom: props.here ? 15 : 14 },
   );
 }
 
