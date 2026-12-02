@@ -10,6 +10,7 @@ import ShelterMap from "../components/ShelterMap.vue";
 import MascotGuide from "../components/MascotGuide.vue";
 import FollowSection from "../components/FollowSection.vue";
 import WeatherAlert from "../components/WeatherAlert.vue";
+import AlertaTijuanaApp from "../components/AlertaTijuanaApp.vue";
 import { emergency, games, advice, weatherAlert } from "../data";
 import { esTijuana, estacionesDe, telefono, textos } from "../municipios";
 import { municipioActual as muni } from "../composables/useMunicipio";
@@ -380,6 +381,8 @@ const stationMapHref = (item) =>
         </div>
       </div>
     </section>
+
+    <AlertaTijuanaApp v-if="tijuana" />
 
     <div class="wrap home-body">
       <section aria-labelledby="titulo-numeros">

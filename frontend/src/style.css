@@ -10788,3 +10788,216 @@ details.call-more {
 :root[data-theme="dark"] .wa-help-link.is-911 strong {
   color: #f5a3ae;
 }
+
+/* ===== App Alerta Tijuana: banda guinda con oro como el cartel oficial (solo en Tijuana) ===== */
+.band-app {
+  background: var(--gov);
+  color: #fff;
+  border-block: 6px solid var(--uabc-gold);
+}
+.app-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px 40px;
+  padding-block: 40px;
+}
+.app-phone {
+  width: 132px;
+  padding: 10px 8px 14px;
+  border: 4px solid var(--gov-deep);
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 8px 0 var(--gov-deep);
+  rotate: -6deg;
+}
+.app-phone-screen {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 8px 10px 12px;
+  border-radius: 18px;
+  background: #fff1d6;
+}
+.app-phone-bar {
+  width: 40px;
+  height: 6px;
+  border-radius: 6px;
+  background: var(--gov-deep);
+}
+.app-phone-alert {
+  width: 72px;
+  margin-top: 4px;
+  animation: app-ring 2.4s ease-in-out infinite;
+}
+.app-phone-alert path {
+  fill: var(--gov);
+  stroke: #dd971a;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.app-phone-alert :is(rect, circle) {
+  fill: #fff;
+}
+.app-phone-line {
+  width: 100%;
+  height: 8px;
+  border-radius: 8px;
+  background: #e8c98d;
+}
+.app-phone-line.is-short {
+  width: 64%;
+}
+.app-phone-call {
+  margin-top: 2px;
+  padding: 2px 14px;
+  border-radius: 999px;
+  background: var(--gov);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 800;
+}
+@keyframes app-ring {
+  0%, 70%, 100% { rotate: 0deg; }
+  76% { rotate: -9deg; }
+  82% { rotate: 8deg; }
+  88% { rotate: -5deg; }
+  94% { rotate: 3deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-phone-alert { animation: none; }
+}
+.app-label {
+  color: #ffd98a;
+  font-size: 15px;
+  font-weight: 700;
+}
+.band-app h2 {
+  margin: 2px 0 8px;
+  color: #fff;
+  font-size: 48px;
+  line-height: 1;
+}
+.band-app .app-lead {
+  max-width: 560px;
+  color: #fff;
+  font-size: 18px;
+}
+.app-stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+.app-store {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 8px 22px 8px 16px;
+  border: 3px solid var(--gov-deep);
+  border-radius: var(--radius-button);
+  background: #fff;
+  color: var(--gov-deep);
+  box-shadow: 0 5px 0 var(--gov-deep);
+  transition: background 0.15s, color 0.15s;
+}
+.app-store svg {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+}
+.app-store span {
+  display: grid;
+  line-height: 1.1;
+}
+.app-store small {
+  font-size: 13px;
+  font-weight: 600;
+}
+.app-store strong {
+  font-family: var(--font-heading);
+  font-size: 22px;
+}
+@media (hover: hover) {
+  .app-store:hover {
+    background: #ffd98a;
+  }
+}
+.app-store:active {
+  box-shadow: 0 1px 0 var(--gov-deep);
+  translate: 0 4px;
+}
+.band-app .app-store:focus-visible {
+  outline-color: #fff;
+}
+.app-motto {
+  margin-top: 16px;
+  color: #ffd98a;
+  font-weight: 700;
+}
+.app-qrs {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.app-qrs li {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 10px 10px 8px;
+  border: 3px solid var(--gov-deep);
+  border-radius: var(--radius-card);
+  background: #fff;
+  color: var(--gov-deep);
+  font-weight: 700;
+  font-size: 15px;
+}
+.app-qrs .qr-code svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+:root[data-theme="dark"] .band-app {
+  background: var(--gov-deep);
+}
+:root[data-theme="dark"] :is(.app-phone, .app-store, .app-qrs li) {
+  border-color: #2e0818;
+}
+:root[data-theme="dark"] .app-phone {
+  box-shadow: 0 8px 0 #2e0818;
+}
+:root[data-theme="dark"] .app-store {
+  box-shadow: 0 5px 0 #2e0818;
+}
+/* En celular la app se baja con los botones: los QR solo sirven en computadora */
+@media (max-width: 980px) {
+  .app-row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .app-qrs {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .app-row {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 32px;
+  }
+  .app-phone {
+    display: none;
+  }
+  .band-app h2 {
+    font-size: 38px;
+  }
+  .app-stores {
+    display: grid;
+  }
+  .app-store {
+    justify-content: center;
+  }
+}
