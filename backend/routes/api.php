@@ -115,6 +115,7 @@ Route::middleware(['web', 'throttle:cuentas'])->group(function (): void {
         Route::get('/exportar/{tipo}', [ExportController::class, 'download'])->where('tipo', '[a-z]+');
         Route::post('/opiniones/{opinion}/ocultar', [OpinionController::class, 'hide'])->whereNumber('opinion');
         Route::post('/opiniones/{opinion}/mostrar', [OpinionController::class, 'show'])->whereNumber('opinion');
+        Route::delete('/opiniones/{opinion}', [OpinionController::class, 'destroy'])->whereNumber('opinion');
     });
 
     Route::middleware('rol:admin')->prefix('admin')->group(function (): void {

@@ -25,7 +25,7 @@ import { storageAvailable } from "./composables/useProgress";
 import { useVisits } from "./composables/useVisits";
 import { useTheme } from "./composables/useTheme";
 const { theme, toggleTheme } = useTheme();
-import { socials, developers as team } from "./data";
+import { socials, developers as team, aliados } from "./data";
 const liveSocials = socials.filter((social) => social.href);
 const route = useRoute();
 function recoverLogo(event) {
@@ -256,7 +256,7 @@ onBeforeUnmount(() => headerObserver?.disconnect());
         </div>
         <div>
           <h2 class="footer-title">Equipo de desarrollo</h2>
-          <ul class="footer-list">
+          <ul class="footer-list footer-team">
             <li v-for="name in team" :key="name">{{ name }}</li>
           </ul>
           <RouterLink to="/equipo" class="footer-mail footer-team-link"
@@ -277,6 +277,22 @@ onBeforeUnmount(() => headerObserver?.disconnect());
           </ul>
         </div>
       </div>
+      <section class="footer-partners" aria-labelledby="titulo-colaboran">
+        <h2 id="titulo-colaboran" class="footer-title">Colaboran</h2>
+        <ul class="footer-partner-list">
+          <li v-for="partner in aliados" :key="partner.name" :class="{ 'is-wide': partner.wide }">
+            <img
+              :src="partner.src"
+              :alt="partner.name"
+              :title="partner.name"
+              :width="partner.w"
+              :height="partner.h"
+              loading="lazy"
+              decoding="async"
+            />
+          </li>
+        </ul>
+      </section>
       <div class="footer-tools">
         <RouterLink to="/directorio" class="footer-link">Directorio</RouterLink>
         <RouterLink to="/comunidad" class="footer-link">Comunidad Cimarrona</RouterLink>

@@ -2,7 +2,7 @@
 import Icon from "../components/Icon.vue";
 import MascotGuide from "../components/MascotGuide.vue";
 import PointsTag from "../components/PointsTag.vue";
-import { games } from "../data";
+import { juegosAlAzar as games } from "../juegosAlAzar";
 import { useGamePlays } from "../composables/useGamePlays";
 const { plays, loadPlays, registerPlay } = useGamePlays();
 loadPlays();

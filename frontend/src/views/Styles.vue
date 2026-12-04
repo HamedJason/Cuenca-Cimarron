@@ -4,12 +4,11 @@ import Icon from "../components/Icon.vue";
 import MascotGuide from "../components/MascotGuide.vue";
 import { icons, iconSvg } from "../icons";
 
-// Paleta "Cimarrón verde": verde y ocre UABC, con el guinda de gobierno solo como acento
+// Paleta "Cimarrón verde": verde y ocre UABC
 const brandColors = [
   { name: "Verde UABC", hex: "#00723f", use: "Botones, menú, portadas y bloques de énfasis", dark: true },
   { name: "Verde profundo", hex: "#003d24", use: "Títulos y cantos de tarjeta", dark: true },
   { name: "Ocre UABC", hex: "#dd971a", use: "Avisos, números de paso y detalles", dark: false },
-  { name: "Guinda gobierno", hex: "#9b2247", use: "Solo la franja del encabezado y el botón del 911 (Pantone 7420 C)", dark: true },
 ];
 const supportColors = [
   { name: "Ocre texto", hex: "#8a5a00", use: "Texto chico en tono ocre", dark: true },

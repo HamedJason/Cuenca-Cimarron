@@ -72,6 +72,8 @@ onMounted(() => {
   if (answered()) return;
   // Después de la pantalla de bienvenida, y nunca en la administración ni en la demo
   timer = setTimeout(() => {
+    // Si sigue abierta la bienvenida con el mapa, ahí ya se está preguntando
+    if (document.documentElement.classList.contains("splash-open")) return;
     if (!answered() && !/^\/(admin|configurar|testeo_20nov)/.test(route.path)) show.value = true;
   }, 6500);
 });

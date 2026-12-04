@@ -141,4 +141,36 @@ class OpinionsTest extends TestCase
         $this->assertDatabaseHas('audit_logs', ['action' => 'ocultar-opinion', 'subject_id' => $id]);
         $this->actingAs($admin)->postJson('/api/admin/opiniones/999/ocultar')->assertNotFound();
     }
+
+    public function test_la_administracion_borra_comentarios(): void
+    {
+        $this->send(['rating' => 1, 'comment' => 'Spam spam spam'])->assertCreated();
+        $this->send(['rating' => 5, 'comment' => 'Muy útil'])->assertCreated();
+        $id = DB::table('opinions')->where('comment', 'Spam spam spam')->value('id');
+        $this->deleteJson("/api/admin/opiniones/{$id}")->assertUnauthorized();
+        $viewer = User::factory()->create(['role' => 'viewer']);
+        $this->actingAs($viewer)->deleteJson("/api/admin/opiniones/{$id}")->assertForbidden();
+
+        $admin = $this->admin();
+        $this->actingAs($admin)->deleteJson("/api/admin/opiniones/{$id}")->assertOk()
+            ->assertJsonPath('deleted', true)->assertJsonPath('summary.count', 1);
+        $this->assertDatabaseMissing('opinions', ['id' => $id]);
+        $this->assertDatabaseHas('audit_logs', ['action' => 'borrar-opinion', 'subject_id' => $id]);
+        $this->actingAs($admin)->deleteJson("/api/admin/opiniones/{$id}")->assertNotFound();
+    }
+
+    public function test_filtros_de_la_administracion(): void
+    {
+        $this->send(['rating' => 1, 'comment' => 'No sirve el mapa'])->assertCreated();
+        $this->send(['rating' => 5, 'comment' => 'Me gustó el juego', 'origin' => 'actividad'])->assertCreated();
+        $this->send(['rating' => 5, 'comment' => 'El MAPA está bien'])->assertCreated();
+        $admin = $this->admin();
+        $count = fn (string $query) => count($this->actingAs($admin)->getJson("/api/admin/opiniones?{$query}")->assertOk()->json('opinions'));
+        $this->assertSame(2, $count('calificacion=5'));
+        $this->assertSame(1, $count('origen=actividad'));
+        $this->assertSame(2, $count('buscar=mapa'));
+        $this->assertSame(1, $count('buscar=mapa&calificacion=1'));
+        $this->assertSame(3, $count('filtro=visibles'));
+        $this->assertSame(0, $count('filtro=groserias'));
+    }
 }

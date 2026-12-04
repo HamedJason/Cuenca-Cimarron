@@ -102,8 +102,23 @@ class OpinionController extends Controller
     {
         $before = (int) $request->query('antes_de', 0);
         $query = DB::table('opinions')->whereNotNull('comment')->orderByDesc('id');
-        if ($request->query('filtro') === 'ocultas') {
-            $query->whereNotNull('hidden_reason');
+        match ($request->query('filtro')) {
+            'ocultas' => $query->whereNotNull('hidden_reason'),
+            'visibles' => $query->whereNull('hidden_reason'),
+            'groserias' => $query->where('hidden_reason', 'filtro'),
+            default => null,
+        };
+        // Filtros extra: calificación (1 a 5), de dónde llegó y texto del comentario
+        $rating = (int) $request->query('calificacion', 0);
+        if ($rating >= 1 && $rating <= 5) {
+            $query->where('rating', $rating);
+        }
+        if (in_array($request->query('origen'), ['comunidad', 'actividad'], true)) {
+            $query->where('origin', $request->query('origen'));
+        }
+        $text = trim((string) $request->query('buscar', ''));
+        if ($text !== '') {
+            $query->whereRaw('lower(comment) like ?', ['%'.mb_strtolower(mb_substr($text, 0, 60)).'%']);
         }
         if ($before > 0) {
             $query->where('id', '<', $before);
@@ -133,6 +148,16 @@ class OpinionController extends Controller
     public function show(Request $request, int $opinion): JsonResponse
     {
         return $this->moderate($request, $opinion, null);
+    }
+
+    // Borra la opinión completa (comentario y calificación). No se puede deshacer.
+    public function destroy(Request $request, int $opinion): JsonResponse
+    {
+        $deleted = DB::table('opinions')->where('id', $opinion)->delete();
+        abort_unless($deleted, 404);
+        Audit::log('admin', $request->user()->id, 'borrar-opinion', 'opinion', $opinion);
+
+        return response()->json(['id' => $opinion, 'deleted' => true, 'summary' => $this->summary()]);
     }
 
     private function moderate(Request $request, int $id, ?string $reason): JsonResponse

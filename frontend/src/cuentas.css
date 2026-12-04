@@ -2045,3 +2045,39 @@
   color: var(--muted);
   text-decoration: line-through;
 }
+.opinion-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 14px 0 18px;
+}
+.opinion-filters .field-label {
+  display: grid;
+  gap: 6px;
+}
+.opinion-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.opinion-delete {
+  border-color: #b3121f;
+  color: #b3121f;
+}
+.opinion-delete:hover {
+  background: #ffebee;
+}
+:root[data-theme="dark"] .opinion-delete {
+  border-color: #f2a3aa;
+  color: #f2a3aa;
+}
+:root[data-theme="dark"] .opinion-delete:hover {
+  background: #46262a;
+}
+/* Comunidad: botón de borrar que solo ve la administración */
+.community-card .opinion-delete {
+  justify-self: start;
+  min-height: 40px;
+  padding: 4px 12px;
+  font-size: 15px;
+}

@@ -328,7 +328,7 @@ input[type="checkbox"]:checked:hover {
   background: var(--surface);
   color: var(--title);
   border-radius: var(--radius-block);
-  box-shadow: 0 6px 0 var(--gov-deep);
+  box-shadow: 0 6px 0 var(--shadow);
   transition:
     background 0.12s,
     transform 0.08s;
@@ -349,7 +349,7 @@ input[type="checkbox"]:checked:hover {
   font-family: var(--font-heading);
   font-weight: 800;
   font-size: 84px;
-  color: var(--gov);
+  color: var(--link);
 }
 .band-gold {
   background: var(--uabc-gold);
@@ -3797,7 +3797,7 @@ article.game-card .game-card-body {
   .call-main:hover {
     transform: scale(1.04);
     box-shadow:
-      0 6px 0 var(--gov-deep),
+      0 6px 0 var(--shadow),
       0 0 0 6px #ffffff66,
       0 0 0 12px #ffffff26;
   }
@@ -4597,7 +4597,7 @@ a.game-card:active,
   top: 0;
   z-index: 35;
   border-bottom: 0;
-  border-top: 5px solid var(--gov);
+  border-top: 5px solid var(--uabc-green);
   background: var(--surface);
   transition: box-shadow 0.2s;
 }
@@ -6459,21 +6459,10 @@ button.prep-card {
 }
 
 /* ===== Bomberos en el inicio: franja cálida entre el 911 y la alerta ===== */
-/* Ayuda cercana (dependencias oficiales): banda guinda de gobierno */
 .band-fire {
-  background: var(--gov-deep);
-  color: #fff;
-  border-bottom: 4px solid var(--uabc-gold);
-}
-.band-fire .button.primary {
-  --shadow: #3a0a1d;
-  background: #fff;
-  border-color: #fff;
-  color: var(--gov-deep);
-}
-.band-fire .button.primary:hover {
-  background: #f6e8ed;
-  border-color: #f6e8ed;
+  background: #fff1e6;
+  color: #7a2400;
+  border-bottom: 4px solid #f4511e;
 }
 .fire-row {
   display: flex;
@@ -6489,10 +6478,10 @@ button.prep-card {
   height: 72px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: #fff;
+  background: var(--surface);
   color: #e2470f;
-  border: 3px solid #3a0a1d;
-  box-shadow: 0 4px 0 #3a0a1d;
+  border: 3px solid #7a2400;
+  box-shadow: 0 4px 0 #7a2400;
 }
 .fire-badge svg {
   animation: flame-sway 1.6s ease-in-out infinite;
@@ -6516,13 +6505,13 @@ button.prep-card {
   min-width: 0;
 }
 .fire-text h2 {
-  color: #fff;
+  color: #7a2400;
   font-size: 34px;
   line-height: 1.05;
   margin-bottom: 4px;
 }
 .fire-text p {
-  color: #f6e3ea;
+  color: #7a2400;
   font-size: 18px;
   font-weight: 500;
 }
@@ -7018,13 +7007,13 @@ html.splash-open {
   overflow-y: auto;
   background: var(--surface);
 }
-/* Franja de arriba: mitad verde UABC, mitad guinda de gobierno */
+/* Franja de arriba: verde UABC con un toque ocre */
 .splash::before {
   content: "";
   position: absolute;
   inset: 0 0 auto;
   height: 8px;
-  background: linear-gradient(90deg, var(--uabc-green) 50%, var(--gov) 50%);
+  background: linear-gradient(90deg, var(--uabc-green) 70%, var(--uabc-gold) 70%);
 }
 .splash-card {
   width: min(1040px, 100%);
@@ -7049,7 +7038,7 @@ html.splash-open {
   height: 6px;
   margin-top: 14px;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--uabc-green) 50%, var(--gov) 50%);
+  background: linear-gradient(90deg, var(--uabc-green) 70%, var(--uabc-gold) 70%);
   animation: splash-line 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s both;
 }
 .splash-lead {
@@ -7083,10 +7072,10 @@ html.splash-open {
   border-radius: 18px;
   background: #e6f4ec;
 }
-/* Aliados de gobierno y auxilio: mismo recuadro, en guinda */
+/* Aliados de gobierno y auxilio: mismo recuadro, en blanco con borde ocre */
 .splash-partners li.is-gov {
-  border-color: var(--gov);
-  background: #f6e8ed;
+  border-color: var(--uabc-gold);
+  background: #ffffff;
 }
 .splash-partners li img {
   display: block;
@@ -7101,12 +7090,12 @@ html.splash-open {
   gap: 8px;
   min-height: 44px;
   padding: 0 18px;
-  border: 3px solid var(--gov-deep);
+  border: 3px solid var(--green-deep);
   border-radius: 999px;
-  background: var(--gov);
+  background: var(--uabc-green);
   color: #fff;
   font-weight: 700;
-  box-shadow: 0 4px 0 var(--gov-deep);
+  box-shadow: 0 4px 0 var(--green-deep);
   animation: splash-rise 0.4s ease 0.3s both;
 }
 @keyframes splash-seal {
@@ -7263,7 +7252,8 @@ html.splash-open {
 :root[data-theme="dark"] .fc-blue { background: #26314a; color: #afc3f2; }
 :root[data-theme="dark"] .fc-red { background: #46262a; color: #f2a3aa; }
 /* Bomberos: franja y estaciones en café oscuro; el fueguito no cambia */
-:root[data-theme="dark"] .band-fire { background: #4a1a2c; color: #fff; }
+:root[data-theme="dark"] .band-fire { background: #3d2e27; color: #f2b79a; }
+:root[data-theme="dark"] :is(.fire-text h2, .fire-text p) { color: #f2b79a; }
 :root[data-theme="dark"] :is(.station-info strong, .station-central-call small, .station-note, .map-pop strong, .map-pop small) { color: #f2b79a; }
 :root[data-theme="dark"] :is(.station-call, .station-empty a, .map-pop .map-pop-call) { color: #f8c6ad; }
 :root[data-theme="dark"] .station-911 { color: #f2a3aa; }
@@ -8531,38 +8521,38 @@ html.splash-open {
   margin-bottom: 36px;
 }
 
-/* ===== Pie de página institucional en guinda (nivel B) =====
-   Ocupa todo el ancho con una sombra extendida; los colores se reasignan aquí. */
+/* ===== Pie de página en verde UABC =====
+   Ocupa todo el ancho con una sombra extendida, los colores se reasignan aquí. */
 .footer {
   --title: #ffffff;
-  --ink: #f6e6ec;
-  --muted: #f0d3dd;
+  --ink: #e6f4ec;
+  --muted: #d3ecdd;
   --link: #ffffff;
   --line: #ffffff33;
-  --control-line: #e2a7ba;
-  --surface: #7a1a3d;
-  --green-tint: #7a1a3d;
-  --shadow: #3a0a1d;
+  --control-line: #8fc9a8;
+  --surface: #00562f;
+  --green-tint: #00562f;
+  --shadow: #003d24;
   --edge: #ffffff;
-  border-top: 0;
-  background: var(--gov-deep);
-  box-shadow: 0 0 0 100vmax var(--gov-deep);
+  border-top: 5px solid var(--uabc-gold);
+  background: var(--uabc-green);
+  box-shadow: 0 0 0 100vmax var(--uabc-green);
   clip-path: inset(0 -100vmax);
   color: #fff;
 }
 .footer .social-links a:hover {
   background: #fff;
-  color: var(--gov-deep);
+  color: var(--uabc-green);
 }
 .footer :is(.footer-link, .visits-tag):hover {
   border-color: #fff;
   color: #fff;
 }
 :root[data-theme="dark"] .footer {
-  --surface: #5a1f35;
-  --green-tint: #5a1f35;
-  background: #3f1424;
-  box-shadow: 0 0 0 100vmax #3f1424;
+  --surface: #003d24;
+  --green-tint: #003d24;
+  background: #002a19;
+  box-shadow: 0 0 0 100vmax #002a19;
 }
 
 /* ===== Información, versión corta =====
@@ -10999,5 +10989,309 @@ details.call-more {
   }
   .app-store {
     justify-content: center;
+  }
+}
+
+/* ===== Contador como cuenca que se llena ===== */
+.purpose-counter .counter-body {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+.counter-cuenca {
+  width: min(240px, 100%);
+  margin: -4px 0 4px;
+}
+.purpose-counter .counter-note {
+  max-width: 300px;
+  font-weight: 600;
+}
+@media (max-width: 860px) and (min-width: 601px) {
+  .purpose-counter {
+    grid-template-columns: 180px 1fr;
+  }
+  .counter-cuenca {
+    grid-row: span 2;
+  }
+  .purpose-counter .counter-body {
+    justify-items: start;
+  }
+  .purpose-counter .counter-note {
+    max-width: none;
+  }
+}
+@media (max-width: 600px) {
+  .counter-cuenca {
+    flex: none;
+    width: 76px;
+    margin: 0;
+  }
+  .purpose-counter .counter-body {
+    flex: 1;
+    min-width: 0;
+    justify-items: start;
+    gap: 2px;
+  }
+  .purpose-counter .counter-note {
+    display: block;
+    font-size: 13px;
+    line-height: 1.25;
+    font-weight: 600;
+  }
+}
+
+/* ===== Pie: nombres del equipo más grandes y logos de quienes colaboran ===== */
+.footer-team {
+  gap: 4px;
+}
+.footer-team li {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 25px;
+  line-height: 1.1;
+  color: var(--title);
+}
+.footer-partners {
+  padding-top: 18px;
+  border-top: 2px solid var(--line);
+}
+.footer-partner-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer-partner-list li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 64px;
+  padding: 6px 10px;
+  border: 2px solid var(--shadow);
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 3px 0 var(--shadow);
+}
+.footer-partner-list img {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: 150px;
+  object-fit: contain;
+}
+@media (max-width: 560px) {
+  .footer-team li {
+    font-size: 22px;
+  }
+  .footer-partner-list li {
+    height: 54px;
+  }
+}
+
+/* ===== Quiénes somos con el carrusel del aula (arriba del inicio) ===== */
+.aula-intro {
+  border-bottom: 4px solid var(--uabc-gold);
+  background: var(--green-tint);
+}
+.aula-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 28px 56px;
+  padding-block: 40px 44px;
+}
+.aula-text p {
+  margin-top: 12px;
+  max-width: 520px;
+  color: var(--ink);
+  font-size: 19px;
+  line-height: 1.5;
+}
+@media (max-width: 860px) {
+  .aula-row {
+    grid-template-columns: 1fr;
+    padding-block: 26px 30px;
+  }
+  .aula-text p {
+    font-size: 17px;
+  }
+}
+
+/* ===== Bienvenida: elige tu municipio en el mapa del estado ===== */
+.splash.is-choose {
+  place-items: start center;
+  align-content: start;
+  gap: 18px;
+  padding-top: 28px;
+}
+.welcome-card {
+  width: min(1080px, 100%);
+  justify-items: stretch;
+  text-align: left;
+  gap: 18px;
+}
+.welcome-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  animation: splash-rise 0.4s ease 0.1s both;
+}
+.welcome-seal {
+  flex: none;
+  width: 96px;
+  height: auto;
+}
+.welcome-name {
+  color: var(--link);
+  font-size: 22px;
+}
+.welcome-title {
+  color: var(--title);
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 0.95;
+}
+.welcome-lead {
+  margin-top: 6px;
+  max-width: 620px;
+  color: var(--ink);
+  font-size: 18px;
+}
+.welcome-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(260px, 1fr);
+  align-items: start;
+  gap: 18px 36px;
+  padding: 20px 24px;
+  border: 4px solid var(--edge);
+  border-radius: var(--radius-block);
+  background: #d9effa;
+  box-shadow: 0 8px 0 var(--shadow);
+  animation: splash-rise 0.45s ease 0.25s both;
+}
+.welcome-map {
+  max-width: 480px;
+  width: 100%;
+  justify-self: center;
+}
+.welcome-side {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.welcome-locate {
+  justify-content: center;
+  min-height: 56px;
+  font-size: 19px;
+}
+.welcome-privacy,
+.welcome-or {
+  color: var(--ink);
+  font-size: 15px;
+}
+.welcome-or {
+  margin-top: 6px;
+  font-weight: 700;
+}
+.welcome-note {
+  padding: 8px 12px;
+  border: 2px solid var(--uabc-gold);
+  border-radius: 12px;
+  background: var(--gold-tint);
+  color: #3a3220;
+  font-weight: 600;
+}
+.welcome-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.welcome-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 46px;
+  padding: 6px 10px;
+  border: 3px solid var(--edge);
+  border-radius: var(--radius-button);
+  background: var(--surface);
+  color: var(--title);
+  font-weight: 700;
+  font-size: 16px;
+  box-shadow: 0 3px 0 var(--shadow);
+  cursor: pointer;
+}
+.welcome-option:active {
+  translate: 0 2px;
+  box-shadow: 0 1px 0 var(--shadow);
+}
+@media (hover: hover) {
+  .welcome-option:hover {
+    background: #ffd98f;
+  }
+}
+.welcome-option.on {
+  background: var(--uabc-green);
+  color: #fff;
+}
+.welcome-later {
+  justify-self: start;
+  min-height: 44px;
+}
+.welcome-partners {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.welcome-partners .splash-lead {
+  margin: 4px 0 10px;
+  font-size: 16px;
+}
+.splash-partners.is-small {
+  gap: 10px;
+}
+.splash-partners.is-small li {
+  height: 56px;
+  padding: 4px 8px;
+  border-radius: 12px;
+}
+.splash-partners.is-small li img {
+  max-width: 130px;
+}
+:root[data-theme="dark"] .welcome-body {
+  background: #16303a;
+}
+:root[data-theme="dark"] .welcome-note {
+  color: #3a3220;
+}
+@media (max-width: 760px) {
+  .splash.is-choose {
+    padding-top: 18px;
+  }
+  .welcome-head {
+    gap: 12px;
+  }
+  .welcome-seal {
+    width: 64px;
+  }
+  .welcome-lead {
+    font-size: 16px;
+  }
+  .welcome-body {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+  .welcome-map {
+    max-width: 340px;
+  }
+  .splash-partners.is-small li {
+    height: 44px;
   }
 }

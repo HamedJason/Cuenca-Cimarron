@@ -40,9 +40,9 @@ const studentCount = new Set(
         <h2 id="titulo-desarrollo" class="section-title">Equipo de desarrollo</h2>
         <p class="section-lead">Hacen toda la página y el juego Misión Tijuana</p>
       </div>
-      <ul class="team-people">
+      <ul class="team-people team-people-dev">
         <li v-for="name in developers" :key="name" class="team-person tone-green">
-          <span class="team-avatar" aria-hidden="true"><Icon name="gamepad" :size="22" /></span>
+          <span class="team-avatar" aria-hidden="true"><Icon name="gamepad" :size="30" /></span>
           {{ name }}
         </li>
       </ul>
@@ -148,6 +148,27 @@ const studentCount = new Set(
   border-radius: 50%;
   background: var(--tone-strong);
   color: #fff;
+}
+/* Equipo de desarrollo: tarjetas y nombres más grandes */
+.team-people-dev {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+.team-people-dev .team-person {
+  gap: 16px;
+  padding: 18px 20px;
+  font-family: var(--font-heading);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+.team-people-dev .team-avatar {
+  width: 58px;
+  height: 58px;
+}
+@media (max-width: 560px) {
+  .team-people-dev .team-person {
+    font-size: 25px;
+  }
 }
 .team-games {
   display: grid;

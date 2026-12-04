@@ -9,9 +9,12 @@ import StationsMap from "../components/StationsMap.vue";
 import ShelterMap from "../components/ShelterMap.vue";
 import MascotGuide from "../components/MascotGuide.vue";
 import FollowSection from "../components/FollowSection.vue";
-import WeatherAlert from "../components/WeatherAlert.vue";
+import CuencaNivel from "../components/CuencaNivel.vue";
+import { metaPara } from "../components/cuencaMeta";
 import AlertaTijuanaApp from "../components/AlertaTijuanaApp.vue";
-import { emergency, games, advice, weatherAlert } from "../data";
+import { emergency, advice, weatherAlert, aulaFotos } from "../data";
+import AulaCarrusel from "../components/AulaCarrusel.vue";
+import { juegosAlAzar as games } from "../juegosAlAzar";
 import { esTijuana, estacionesDe, telefono, textos } from "../municipios";
 import { municipioActual as muni } from "../composables/useMunicipio";
 // Lo que cambia según el municipio elegido (useMunicipio). Sin elegir, es Tijuana.
@@ -28,6 +31,8 @@ import { useVisits } from "../composables/useVisits";
 // App.vue registra la visita; aquí solo se lee la cifra.
 const { stats, statsState } = useVisits();
 const shownCount = ref(0);
+// Meta de la cuenca: la siguiente cifra redonda que falta por llenar
+const goal = computed(() => metaPara(stats.value?.unique_visitors ?? 0));
 const reduceMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
   document.documentElement.classList.contains("motion-off");
@@ -236,7 +241,23 @@ const stationMapHref = (item) =>
 </script>
 <template>
   <div class="home">
-    <WeatherAlert />
+    <section class="aula-intro" aria-labelledby="titulo-equipo">
+      <div class="wrap aula-row">
+        <div class="aula-text">
+          <span class="label">Quiénes somos</span>
+          <h2 id="titulo-equipo" class="section-title">Nació en las aulas cimarronas</h2>
+          <p>
+            Cuenca Cimarrona empezó como un reto de clase en la Facultad de
+            Ciencias Químicas e Ingeniería de la UABC. Cada equipo pensó cómo
+            ayudar a las familias de Baja California a prepararse para las lluvias de El Niño
+          </p>
+          <p>
+            De ahí salieron los juegos, las guías y este sitio. Todo es gratis
+          </p>
+        </div>
+        <AulaCarrusel :slides="aulaFotos" />
+      </div>
+    </section>
     <section class="purpose-hero cc-watermark" aria-labelledby="titulo-proposito">
       <div class="wrap purpose-row">
         <div class="purpose-text">
@@ -264,20 +285,27 @@ const stationMapHref = (item) =>
           </ul>
         </div>
         <div class="purpose-counter" aria-live="polite">
-          <p v-if="statsState === 'ready'" class="counter-number">
-            {{ shownCount.toLocaleString("es-MX") }}
-          </p>
-          <p v-else-if="statsState === 'loading'" class="counter-number is-loading">
-            <span class="sr-only">Cargando el contador</span>
-          </p>
-          <p class="counter-label">
-            {{
-              statsState === "offline"
-                ? "Súmate a la gente que ya se está preparando"
-                : "personas ya se están preparando"
-            }}
-          </p>
-          <p class="counter-note">Cada persona informada ayuda a su colonia</p>
+          <CuencaNivel class="counter-cuenca" :value="shownCount" :loading="statsState === 'loading'" />
+          <div class="counter-body">
+            <p v-if="statsState === 'ready'" class="counter-number">
+              {{ shownCount.toLocaleString("es-MX") }}
+            </p>
+            <p v-else-if="statsState === 'loading'" class="counter-number is-loading">
+              <span class="sr-only">Cargando el contador</span>
+            </p>
+            <p class="counter-label">
+              {{
+                statsState === "offline"
+                  ? "Súmate a la gente que ya se está preparando"
+                  : "personas ya se están preparando"
+              }}
+            </p>
+            <p v-if="statsState === 'ready'" class="counter-note">
+              Cada visita es una gota. Llenemos la cuenca con
+              {{ goal.toLocaleString("es-MX") }}: faltan {{ (goal - stats.unique_visitors).toLocaleString("es-MX") }}
+            </p>
+            <p v-else class="counter-note">Cada persona informada ayuda a su colonia</p>
+          </div>
           <button
             class="button counter-share"
             type="button"
@@ -723,42 +751,6 @@ const stationMapHref = (item) =>
       </section>
       <FollowSection />
 
-      <section class="team" aria-labelledby="titulo-equipo">
-        <div class="team-text">
-          <span class="label">Quiénes somos</span>
-          <h2 id="titulo-equipo" class="section-title">
-            Nació en las aulas cimarronas
-          </h2>
-          <p>
-            Cuenca Cimarrona es un proyecto de la UABC. Queremos que las
-            {{ text.familias }} sepan qué hacer antes, durante y después de las
-            lluvias. Todo es gratis
-          </p>
-          <h3>Cada quien aprende distinto</h3>
-          <p>
-            Por eso aquí puedes aprender de varias formas
-          </p>
-          <ul class="team-ways">
-            <li>
-              <span class="team-way-icon" aria-hidden="true"
-                ><Icon name="book" :size="24" /></span
-              ><span><strong>Leer</strong> guías cortas, con iconos</span>
-            </li>
-            <li>
-              <span class="team-way-icon" aria-hidden="true"
-                ><Icon name="gamepad" :size="24" /></span
-              ><span><strong>Jugar</strong> retos para practicar decisiones</span>
-            </li>
-            <li>
-              <span class="team-way-icon" aria-hidden="true"
-                ><Icon name="people" :size="24" /></span
-              ><span
-                ><strong>Hacer</strong> un plan y una mochila en familia</span
-              >
-            </li>
-          </ul>
-        </div>
-      </section>
     </div>
     <Modal
       :open="showStations"

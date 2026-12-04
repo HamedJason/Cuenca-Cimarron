@@ -7,6 +7,29 @@ import CimarronHead from "../components/CimarronHead.vue";
 import CimarronRating from "../components/CimarronRating.vue";
 import OpinionForm from "../components/OpinionForm.vue";
 import { loadOpinions, relativeDate } from "../composables/useOpinion";
+import { account, loadAccount } from "../composables/useAccount";
+import { api } from "../composables/api";
+
+// Quien entró como administración puede borrar comentarios desde aquí mismo
+const isAdmin = computed(() => account.value?.role === "admin");
+const removing = ref(0);
+async function removeOpinion(item) {
+  if (!confirm(`¿Borrar este comentario para siempre?
+
+"${item.comment}"
+
+También se quita su calificación. No se puede deshacer`)) return;
+  removing.value = item.id;
+  try {
+    const data = await api(`/admin/opiniones/${item.id}`, { method: "DELETE" });
+    opinions.value = opinions.value.filter((other) => other.id !== item.id);
+    if (data.summary) summary.value = data.summary;
+  } catch (error) {
+    alert(error.message);
+  } finally {
+    removing.value = 0;
+  }
+}
 
 const summary = ref(null);
 const opinions = ref([]);
@@ -49,7 +72,10 @@ function watchSentinel() {
   }, { rootMargin: "400px" });
   observer.observe(sentinel.value);
 }
-onMounted(() => load());
+onMounted(() => {
+  load();
+  loadAccount();
+});
 onBeforeUnmount(() => observer?.disconnect());
 
 async function openForm() {
@@ -122,6 +148,15 @@ const barWidth = (n) => (summary.value?.count ? `${Math.round((summary.value.sta
           <CimarronRating :value="item.rating" :size="26" />
           <p>{{ item.comment }}</p>
           <time :datetime="item.created_at" class="small muted-text">{{ relativeDate(item.created_at) }}</time>
+          <button
+            v-if="isAdmin"
+            class="button secondary opinion-delete"
+            type="button"
+            :disabled="removing === item.id"
+            @click="removeOpinion(item)"
+          >
+            <Icon name="trash" :size="18" />Borrar
+          </button>
         </li>
       </ul>
       <div v-if="more" ref="sentinel" class="community-sentinel" role="status">

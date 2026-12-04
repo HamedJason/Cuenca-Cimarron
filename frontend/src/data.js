@@ -1311,3 +1311,23 @@ export const socials = [
 // o { platform: "tiktok", id: "NUMERO_DEL_VIDEO", title: "Título" }.
 // Mientras la lista esté vacía, la sección solo invita a seguir las redes.
 export const videos = [];
+// Instituciones que colaboran. Salen en la bienvenida y en el pie de página.
+// gov marca las de gobierno y auxilio.
+export const aliados = [
+  { name: "Universidad Autónoma de Baja California", src: "/assets/images/aliados/uabc-v2.webp", w: 264, h: 360 },
+  { name: "Facultad de Ciencias Químicas e Ingeniería", src: "/assets/images/aliados/fcqi.webp", w: 166, h: 360 },
+  { name: "Ayuntamiento de Tijuana", gov: true, src: "/assets/images/aliados/ayuntamiento-tijuana.webp", w: 360, h: 143, wide: true },
+  { name: "Sistema Estatal de Protección Civil Baja California", gov: true, src: "/assets/images/aliados/proteccion-civil-bc.webp", w: 1154, h: 360, wide: true },
+  { name: "Bomberos Tijuana", gov: true, src: "/assets/images/aliados/bomberos-tijuana.webp", w: 360, h: 360 },
+  { name: "Cruz Roja Mexicana, Delegación Tijuana", gov: true, src: "/assets/images/aliados/cruz-roja-tijuana.webp", w: 238, h: 360 },
+  { name: "Cruz Roja Mexicana, Delegación Rosarito", gov: true, src: "/assets/images/aliados/cruz-roja-rosarito-v2.webp", w: 255, h: 360 },
+];
+// Fotos de cómo empezó el proyecto en clase (carrusel de Quiénes somos en el inicio)
+export const aulaFotos = [
+  { src: "/assets/images/aula/aula-1.webp", caption: "El grupo donde empezó todo", alt: "Grupo de estudiantes de la UABC con sus profesores en un auditorio" },
+  { src: "/assets/images/aula/aula-2.webp", caption: "Ideas por equipos en el salón", alt: "Estudiantes trabajando en equipos en un salón de clases" },
+  { src: "/assets/images/aula/aula-3.webp", caption: "Práctica con Bomberos y Protección Civil", alt: "Estudiantes con chalecos y cascos verdes junto a un camión de bomberos y personal de emergencias" },
+  { src: "/assets/images/aula/aula-4.webp", caption: "Así presentamos Misión Tijuana", alt: "Dos estudiantes presentan el juego Misión Tijuana frente al grupo" },
+  { src: "/assets/images/aula/aula-5.webp", caption: "Propuesta Conocer, Prevenir y Actuar", alt: "Un equipo presenta su propuesta frente al grupo" },
+  { src: "/assets/images/aula/aula-6.webp", caption: "Estreno del juego Misión: Prevención", alt: "Un equipo presenta un juego de prevención proyectado en el salón" },
+];
