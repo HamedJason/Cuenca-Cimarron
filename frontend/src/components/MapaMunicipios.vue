@@ -116,4 +116,9 @@ function onKey(event, id) {
   fill: #00723f;
   text-decoration: underline;
 }
+@media (max-width: 560px) {
+  .mapa-label {
+    font-size: 27px;
+  }
+}
 </style>

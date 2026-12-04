@@ -330,5 +330,17 @@ onBeforeUnmount(stop);
     width: 70px;
     height: 22px;
   }
+  .aula-controls {
+    gap: 6px;
+  }
+  .aula-dots button {
+    width: 22px;
+  }
+  .aula-dots button.on::before {
+    width: 18px;
+  }
+  .aula-pause {
+    padding: 0 10px;
+  }
 }
 </style>

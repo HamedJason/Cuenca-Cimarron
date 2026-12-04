@@ -2,7 +2,7 @@
 // Contador de visitas como una cuenca que se llena de agua.
 // Cada persona que entra es una gota: el agua sube hasta la meta y al llegar se pone una meta nueva.
 import { computed } from "vue";
-import { metaPara, metaAnterior } from "./cuencaMeta";
+import { metaPara } from "./cuencaMeta";
 
 const props = defineProps({
   value: { type: Number, default: 0 },
@@ -11,12 +11,9 @@ const props = defineProps({
 });
 
 const meta = computed(() => metaPara(props.value));
-// La meta anterior ya está llena: el agua parte de ahí para que se note que se avanza
-const base = computed(() => metaAnterior(props.value));
 const share = computed(() => {
   if (props.loading) return 0.06;
-  const span = meta.value - base.value;
-  return Math.min(0.94, Math.max(0.06, (props.value - base.value) / span));
+  return Math.min(0.94, Math.max(0.06, props.value / meta.value));
 });
 // El vaso de la cuenca va de y = 30 (borde) a y = 104 (fondo)
 const TOP = 30;

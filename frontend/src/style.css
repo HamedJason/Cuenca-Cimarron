@@ -10998,7 +10998,7 @@ details.call-more {
   justify-items: center;
   gap: 6px;
 }
-.counter-cuenca {
+.purpose-counter svg.counter-cuenca {
   width: min(240px, 100%);
   margin: -4px 0 4px;
 }
@@ -11010,7 +11010,7 @@ details.call-more {
   .purpose-counter {
     grid-template-columns: 180px 1fr;
   }
-  .counter-cuenca {
+  .purpose-counter svg.counter-cuenca {
     grid-row: span 2;
   }
   .purpose-counter .counter-body {
@@ -11021,9 +11021,9 @@ details.call-more {
   }
 }
 @media (max-width: 600px) {
-  .counter-cuenca {
+  .purpose-counter svg.counter-cuenca {
     flex: none;
-    width: 76px;
+    width: 84px;
     margin: 0;
   }
   .purpose-counter .counter-body {
@@ -11112,7 +11112,7 @@ details.call-more {
 }
 @media (max-width: 860px) {
   .aula-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding-block: 26px 30px;
   }
   .aula-text p {
