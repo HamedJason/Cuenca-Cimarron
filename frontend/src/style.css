@@ -11295,3 +11295,60 @@ details.call-more {
     height: 44px;
   }
 }
+
+/* ===== Barra corta al directorio, justo abajo del 911 ===== */
+.directory-bar {
+  display: block;
+  border-bottom: 4px solid var(--edge);
+  background: var(--uabc-gold);
+  color: #25292b;
+  text-decoration: none;
+}
+.directory-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px 14px;
+  min-height: 56px;
+  padding-block: 8px;
+  font-weight: 700;
+  font-size: 17px;
+}
+.directory-bar-text {
+  flex: 1;
+  min-width: 0;
+}
+.directory-bar-go {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 4px 14px;
+  border: 3px solid var(--edge);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--title);
+  box-shadow: 0 3px 0 var(--shadow);
+}
+@media (hover: hover) {
+  .directory-bar:hover .directory-bar-go {
+    background: var(--green-tint);
+  }
+}
+.directory-bar:active .directory-bar-go {
+  translate: 0 2px;
+  box-shadow: 0 1px 0 var(--shadow);
+}
+:root[data-theme="dark"] .directory-bar {
+  color: #25292b;
+}
+:root[data-theme="dark"] .directory-bar-go {
+  background: #fff;
+  color: #003d24;
+}
+@media (max-width: 560px) {
+  .directory-bar-row {
+    font-size: 15px;
+    line-height: 1.2;
+  }
+}

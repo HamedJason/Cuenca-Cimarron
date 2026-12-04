@@ -15,7 +15,7 @@ import AlertaTijuanaApp from "../components/AlertaTijuanaApp.vue";
 import { emergency, advice, weatherAlert, aulaFotos } from "../data";
 import AulaCarrusel from "../components/AulaCarrusel.vue";
 import { juegosAlAzar as games } from "../juegosAlAzar";
-import { esTijuana, estacionesDe, telefono, textos } from "../municipios";
+import { esTijuana, estacionesDe, textos } from "../municipios";
 import { municipioActual as muni } from "../composables/useMunicipio";
 // Lo que cambia según el municipio elegido (useMunicipio). Sin elegir, es Tijuana.
 // Refugios, mapa de riesgo y el aviso del gobierno son de Tijuana y solo salen ahí.
@@ -75,23 +75,6 @@ async function shareSite() {
   setTimeout(() => (shareState.value = ""), 2600);
 }
 const telHref = (number) => `tel:${number.replace(/\s/g, "")}`;
-// Protección Civil y Bomberos son del municipio. El 089 es nacional.
-// Muchos son números de oficina: cada tarjeta dice de qué es y recuerda el 911.
-// Si Protección Civil y Bomberos comparten oficina, sale una sola tarjeta.
-const phones = computed(() =>
-  emergency.phones
-    .map((item) => {
-      const key = { civil: "proteccionCivil", fire: "bomberos" }[item.theme];
-      if (!key) return item;
-      const found = telefono(muni.value, key);
-      if (key === "bomberos" && found.conjunto) return null;
-      const label = item.theme === "civil" ? "Protección Civil" : "Bomberos";
-      const name = found.conjunto ? `${found.nombre} ${muni.value.nombre}` : tijuana.value ? item.name : `${label} ${muni.value.nombre}`;
-      const note = found.falta ? found.aviso : `${found.tipo ?? "Oficina"}. En emergencia llama al 911`;
-      return { ...item, name, numbers: found.numeros, missing: note };
-    })
-    .filter(Boolean),
-);
 const raindrops = Array.from({ length: 14 }, () => ({
   left: `${rand(45, 99).toFixed(1)}%`,
   delay: `${rand(0, 1.6).toFixed(2)}s`,
@@ -241,6 +224,31 @@ const stationMapHref = (item) =>
 </script>
 <template>
   <div class="home">
+    <section class="band band-green" aria-labelledby="titulo-911">
+      <div class="wrap hero-911">
+        <div class="hero-911-text">
+          <p class="hero-place">{{ text.lugar }}</p>
+          <h2 id="titulo-911" class="hero-911-title">¿Es una emergencia?</h2>
+          <p class="hero-lead">
+            Llama al 911: contestan policía, ambulancia y bomberos
+          </p>
+        </div>
+        <a class="call-main cta" href="tel:911" aria-label="Llamar al 911"
+          ><span class="call-ring" aria-hidden="true"
+            ><Icon name="phone" :size="44" /></span
+          ><span class="call-text"
+            ><span class="call-label">Llamar al</span
+            ><span class="call-number">911</span></span
+          ></a
+        >
+      </div>
+    </section>
+    <RouterLink class="directory-bar" to="/directorio"
+      ><span class="wrap directory-bar-row"
+        ><Icon name="phone" :size="22" /><span class="directory-bar-text"
+          >Teléfonos de Protección Civil, Bomberos, Cruz Roja y más</span
+        ><span class="directory-bar-go">Ver directorio <Icon name="arrow" :size="18" /></span></span
+    ></RouterLink>
     <section class="aula-intro" aria-labelledby="titulo-equipo">
       <div class="wrap aula-row">
         <div class="aula-text">
@@ -321,25 +329,6 @@ const stationMapHref = (item) =>
       </div>
     </section>
 
-    <section class="band band-green" aria-labelledby="titulo-911">
-      <div class="wrap hero-911">
-        <div class="hero-911-text">
-          <p class="hero-place">{{ text.lugar }}</p>
-          <h2 id="titulo-911" class="hero-911-title">¿Es una emergencia?</h2>
-          <p class="hero-lead">
-            Llama al 911: contestan policía, ambulancia y bomberos
-          </p>
-        </div>
-        <a class="call-main cta" href="tel:911" aria-label="Llamar al 911"
-          ><span class="call-ring" aria-hidden="true"
-            ><Icon name="phone" :size="44" /></span
-          ><span class="call-text"
-            ><span class="call-label">Llamar al</span
-            ><span class="call-number">911</span></span
-          ></a
-        >
-      </div>
-    </section>
 
     <section class="band band-fire" aria-labelledby="titulo-bomberos">
       <div class="wrap fire-row">
@@ -413,46 +402,6 @@ const stationMapHref = (item) =>
     <AlertaTijuanaApp v-if="tijuana" />
 
     <div class="wrap home-body">
-      <section aria-labelledby="titulo-numeros">
-        <h2 id="titulo-numeros" class="section-title">Números de dependencias</h2>
-        <PointsTag />
-        <p class="tap-hint">
-          Toca para llamar ·
-          <RouterLink
-            class="text-link inline-link"
-            to="/directorio"
-            >Ver todo el directorio</RouterLink
-          >
-        </p>
-        <div class="phone-grid">
-          <div
-            v-for="item in phones"
-            :key="item.name"
-            :class="['phone-card', `theme-${item.theme}`]"
-          >
-            <span v-if="item.theme === 'fire'" class="flames" aria-hidden="true"
-              ><span></span><span></span><span></span
-            ></span>
-            <span class="phone-icon" aria-hidden="true"
-              ><Icon :name="item.icon" :size="26"
-            /></span>
-            <p class="phone-name">{{ item.name }}</p>
-            <a
-              v-for="number in item.numbers"
-              :key="number"
-              :href="telHref(number)"
-              class="cta"
-              :aria-label="`Llamar a ${item.name}, ${number}`"
-              >{{ number }}</a
-            >
-            <small v-if="item.missing" class="muni-missing">{{ item.missing }}</small>
-          </div>
-        </div>
-        <RouterLink class="kreyol-link" to="/migrantes?lang=ht" lang="ht"
-          ><Icon name="people" :size="20" /> Enfòmasyon an kreyòl ayisyen
-          <Icon name="arrow" :size="18"
-        /></RouterLink>
-      </section>
 
       <div :class="{ split: tijuana || muni.atlas }">
         <section class="shelters" aria-labelledby="titulo-refugios">
