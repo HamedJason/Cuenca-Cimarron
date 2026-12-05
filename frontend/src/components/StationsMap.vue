@@ -9,6 +9,10 @@ const props = defineProps({
   mapHref: { type: Function, required: true },
   // Dónde está la persona (solo si tocó "Usar mi ubicación")
   here: { type: Object, default: null },
+  // Centro de la ciudad cabecera [lat, lng] y radio en km de lo que se ve al abrir.
+  // Sin city se encuadran todos los puntos.
+  city: { type: Array, default: null },
+  cityKm: { type: Number, default: 10 },
 });
 
 const el = ref(null);
@@ -99,18 +103,35 @@ function draw(fit) {
   if (fit) fitAll();
 }
 
+// Distancia aproximada en km (para saber qué puntos están en la ciudad)
+function km(a, b) {
+  const dy = (a.lat - b.lat) * 111;
+  const dx = (a.lng - b.lng) * 111 * Math.cos(((a.lat + b.lat) / 2) * (Math.PI / 180));
+  return Math.hypot(dx, dy);
+}
+
 // Con tu ubicación: se acerca a ti y a los tres lugares más cercanos (la lista ya viene ordenada).
-// Sin ella: muestra todos los puntos.
+// Sin ella y con ciudad: encuadra los puntos de la ciudad cabecera. Los del valle o de otros
+// poblados aparecen al alejar. Si en la ciudad hay menos de dos, se encuadra el centro con ese
+// punto, con zoom de ciudad.
+// Sin ciudad (Tijuana): muestra todos los puntos.
 function fitAll() {
   const points = props.stations.filter((item) => item.lat);
-  const focus = props.here
-    ? [props.here, ...points.slice(0, 3)]
-    : points;
-  if (!focus.length) return;
+  const center = props.city && { lat: props.city[0], lng: props.city[1] };
+  let focus = points;
+  if (props.here) focus = [props.here, ...points.slice(0, 3)];
+  else if (center) {
+    focus = points.filter((item) => km(item, center) <= props.cityKm);
+    if (focus.length < 2) focus = [center, ...focus];
+  }
+  if (!focus.length) {
+    if (center) map.setView([center.lat, center.lng], 13);
+    return;
+  }
   map.fitBounds(
     focus.map((item) => [item.lat, item.lng]),
     // Más espacio arriba (el pin sale hacia arriba de su punto) y a la izquierda (botones + y -)
-    { paddingTopLeft: [56, 64], paddingBottomRight: [40, 24], maxZoom: props.here ? 15 : 14 },
+    { paddingTopLeft: [56, 64], paddingBottomRight: [40, 24], maxZoom: props.here ? 15 : focus.includes(center) ? 13 : 14 },
   );
 }
 

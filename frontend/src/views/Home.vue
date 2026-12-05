@@ -746,6 +746,7 @@ const stationMapHref = (item) =>
         :central-phone="centralPhone"
         :map-href="stationMapHref"
         :here="here"
+        :city="tijuana ? null : muni.centro"
       />
       <p v-if="hasPoints" class="station-map-hint">Toca un punto para ver su teléfono y cómo llegar</p>
       <template v-if="!noPlaces">

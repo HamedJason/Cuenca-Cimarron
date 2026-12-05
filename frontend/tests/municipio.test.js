@@ -126,11 +126,11 @@ describe("Datos por municipio", () => {
   });
   it("las estaciones sin city son de Tijuana", () => {
     const rosarito = estacionesDe(buscarMunicipio("rosarito"), emergency.fireStations);
-    expect(rosarito.map((s) => s.id)).toEqual(["rosarito-bomberos-centro", "rosarito-bomberos-2", "rosarito-pc-bomberos"]);
+    expect(rosarito.map((s) => s.id)).toEqual(["rosarito-bomberos-centro", "rosarito-bomberos-2", "rosarito-pc-bomberos", "rosarito-distrito-federal"]);
     const tijuana = estacionesDe(buscarMunicipio("tijuana"), emergency.fireStations);
     expect(tijuana.some((s) => s.city)).toBe(false);
     expect(tijuana.length).toBeGreaterThan(10);
-    expect(estacionesDe(buscarMunicipio("san-quintin"), emergency.policeStations)).toEqual([]);
+    expect(estacionesDe(buscarMunicipio("tijuana"), emergency.policeStations).some((s) => s.city)).toBe(false);
   });
   it("refugios de octubre de 2026 en los otros municipios, sin coordenadas inventadas", () => {
     const counts = Object.fromEntries(municipios.map((m) => [m.id, m.refugios?.length ?? 0]));
@@ -157,25 +157,19 @@ describe("Datos por municipio", () => {
   });
   it("estaciones de bomberos de otros municipios con su teléfono", () => {
     const mxl = estacionesDe(buscarMunicipio("mexicali"), emergency.fireStations);
-    expect(mxl).toHaveLength(9);
+    // Las 23 del anexo municipal de 2024: la Central y las numeradas, también las del valle
+    expect(mxl).toHaveLength(23);
     expect(mxl[0]).toMatchObject({ name: "Central de Bomberos", phone: "686 561 8212" });
-    expect(estacionesDe(buscarMunicipio("ensenada"), emergency.fireStations)).toHaveLength(3);
-    expect(estacionesDe(buscarMunicipio("tecate"), emergency.fireStations).map((s) => s.phone)).toEqual(["665 654 1711", undefined, undefined]);
+    expect(mxl.find((s) => s.id === "mexicali-7")).toMatchObject({ area: "Los Algodones", phone: "658 517 7777" });
+    expect(estacionesDe(buscarMunicipio("tecate"), emergency.fireStations)[0].phone).toBe("665 654 1711");
     expect(estacionesDe(buscarMunicipio("san-felipe"), emergency.fireStations)[0].address).toBe("Av. Mar Blanco 759");
   });
-  it("solo llevan punto en el mapa los lugares con ubicación confirmada y caen en su municipio", () => {
-    const todos = [...emergency.fireStations, ...emergency.policeStations, ...emergency.redCrossStations].filter(
-      (s) => s.city && s.city !== "Rosarito",
+  it("pines en el mapa por municipio, todos dentro de su municipio", () => {
+    const todas = [emergency.fireStations, emergency.policeStations, emergency.redCrossStations];
+    const pines = Object.fromEntries(
+      municipios.map((m) => [m.id, todas.flatMap((lista) => estacionesDe(m, lista)).filter((s) => s.lat).length]),
     );
-    expect(todos.filter((s) => s.lat).map((s) => s.id)).toEqual([
-      "mexicali-1",
-      "mexicali-3",
-      "mexicali-5",
-      "ensenada-centro",
-      "tecate-club-rotario",
-      "mexicali-seguridad",
-      "cruz-roja-tecate",
-    ]);
+    expect(pines).toEqual({ tijuana: 36, rosarito: 5, tecate: 4, ensenada: 4, mexicali: 10, "san-quintin": 3, "san-felipe": 0 });
     for (const m of municipios) {
       const [oeste, norte, este, sur] = m.caja;
       for (const lista of [emergency.fireStations, emergency.policeStations, emergency.redCrossStations]) {
@@ -188,10 +182,15 @@ describe("Datos por municipio", () => {
       }
     }
   });
-  it("San Quintín solo tiene la Cruz Roja, con aviso de que el número es de 2020", () => {
+  it("los lugares que solo vienen de OpenStreetMap no llevan teléfono propio", () => {
+    for (const id of ["tecate-defensores", "san-quintin-bomberos", "mexicali-policia-mayos"]) {
+      const s = [...emergency.fireStations, ...emergency.policeStations].find((item) => item.id === id);
+      expect(s.lat).toBeTruthy();
+      expect(s.phone ?? s.phones).toBeUndefined();
+    }
+  });
+  it("la Cruz Roja de San Quintín avisa que el número es de 2020", () => {
     const sq = buscarMunicipio("san-quintin");
-    expect(estacionesDe(sq, emergency.fireStations)).toEqual([]);
-    expect(estacionesDe(sq, emergency.policeStations)).toEqual([]);
     expect(estacionesDe(sq, emergency.redCrossStations)[0].note).toMatch(/2020/);
   });
   it("cada municipio muestra sus 3 riesgos más significativos en orden", () => {
