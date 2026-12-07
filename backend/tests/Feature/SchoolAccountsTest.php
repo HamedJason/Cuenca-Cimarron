@@ -258,6 +258,8 @@ class SchoolAccountsTest extends TestCase
         $admin = $this->admin();
         for ($i = 1; $i <= 25; $i++) {
             $user = $this->school();
+            // Correo fijo: uno al azar con "12" adentro también salía al buscar "numero 12"
+            $user->forceFill(['email' => "escuela-{$i}@prueba.mx"])->save();
             $user->school->forceFill(['name' => "Primaria Número {$i}", 'colonia' => $i === 7 ? 'Cañón del Sáinz' : 'Centro'])->save();
         }
         $suspended = $this->school('suspended');
