@@ -3460,6 +3460,7 @@ article.game-card .game-card-body {
 .footer-schools {
   gap: 8px;
   margin-top: 14px;
+  margin-right: 8px;
   font-weight: 700;
 }
 

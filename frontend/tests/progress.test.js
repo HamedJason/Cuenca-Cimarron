@@ -114,12 +114,12 @@ describe("Contador de la comunidad", () => {
     second.unmount();
     vi.unstubAllGlobals();
   });
-  it("el pie ya no muestra las visitas y deja Escuelas abajo de las redes", async () => {
+  it("el pie ya no muestra las visitas y deja Escuelas y el aviso abajo de las redes", async () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
     const wrapper = await mountApp();
     const footer = wrapper.find("footer");
     expect(footer.text()).not.toContain("visitas únicas");
-    expect(footer.text()).not.toContain("Aviso de privacidad");
+    expect(footer.find('a[href="/privacidad"]').exists()).toBe(true);
     const id = footer.find(".footer-id");
     expect(id.find(".social-links + .footer-schools").text()).toBe("Escuelas");
     wrapper.unmount();

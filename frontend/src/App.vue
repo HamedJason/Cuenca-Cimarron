@@ -254,6 +254,9 @@ onBeforeUnmount(() => headerObserver?.disconnect());
           <RouterLink to="/escuelas" class="footer-link footer-schools"
             ><Icon name="backpack" :size="18" />Escuelas</RouterLink
           >
+          <RouterLink to="/privacidad" class="footer-link footer-schools"
+            ><Icon name="shield" :size="18" />Aviso de privacidad</RouterLink
+          >
         </div>
         <div>
           <h2 class="footer-title">Equipo de desarrollo</h2>
