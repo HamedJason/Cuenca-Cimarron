@@ -2,7 +2,6 @@
 import { ref, computed, watch, onMounted, onBeforeUnmount } from "vue";
 import { useRoute } from "vue-router";
 import Icon from "./components/Icon.vue";
-import Modal from "./components/Modal.vue";
 import SplashScreen from "./components/SplashScreen.vue";
 import LessonModal from "./components/LessonModal.vue";
 import StudentCheck from "./components/StudentCheck.vue";
@@ -34,8 +33,7 @@ function recoverLogo(event) {
   image.dataset.fallbackApplied = "true";
   image.src = "/brand/cuenca/icono-192.png";
 }
-const showStats = ref(false);
-const { stats, statsState, loadStats } = useVisits();
+const { loadStats } = useVisits();
 // Mismo orden que el menú que ya estaba publicado: Inicio, Juegos, Información, Consejos.
 const allNavigation = [
   { to: "/", label: "Inicio", icon: "home" },
@@ -253,6 +251,9 @@ onBeforeUnmount(() => headerObserver?.disconnect());
               >
             </li>
           </ul>
+          <RouterLink to="/escuelas" class="footer-link footer-schools"
+            ><Icon name="backpack" :size="18" />Escuelas</RouterLink
+          >
         </div>
         <div>
           <h2 class="footer-title">Equipo de desarrollo</h2>
@@ -293,25 +294,6 @@ onBeforeUnmount(() => headerObserver?.disconnect());
           </li>
         </ul>
       </section>
-      <div class="footer-tools">
-        <RouterLink to="/directorio" class="footer-link">Directorio</RouterLink>
-        <RouterLink to="/comunidad" class="footer-link">Comunidad Cimarrona</RouterLink>
-        <RouterLink to="/escuelas" class="footer-link">Escuelas</RouterLink>
-        <RouterLink to="/privacidad" class="footer-link">Aviso de privacidad</RouterLink>
-        <RouterLink to="/estilos" class="footer-link">Estilos</RouterLink>
-        <button class="visits-tag" @click="showStats = true">
-          <span
-            class="status-dot"
-            :class="{ muted: statsState !== 'ready' }"
-          ></span
-          ><span v-if="statsState === 'ready'"
-            ><b>{{ stats.unique_visitors.toLocaleString("es-MX") }}</b> visitas
-            únicas</span
-          ><span v-else>{{
-            statsState === "loading" ? "Conectando…" : "Contador no disponible"
-          }}</span>
-        </button>
-      </div>
     </footer>
   </div>
   <RouterLink v-if="showPlayButton" to="/juegos" class="play-fab cta"
@@ -321,39 +303,6 @@ onBeforeUnmount(() => headerObserver?.disconnect());
       ><strong>Aprende jugando</strong></span
     ></RouterLink
   >
-  <Modal :open="showStats" title="Visitas al sitio" @close="showStats = false">
-    <div v-if="statsState === 'ready'" class="metrics">
-      <div>
-        <strong>{{ stats.unique_visitors.toLocaleString("es-MX") }}</strong
-        ><span>visitas únicas por navegador</span>
-      </div>
-      <div>
-        <strong>{{ stats.total_visits.toLocaleString("es-MX") }}</strong
-        ><span>sesiones registradas</span>
-      </div>
-    </div>
-    <div v-else class="note">
-      <Icon name="info" />
-      <p>
-        {{
-          statsState === "loading"
-            ? "Consultando el contador…"
-            : "El contador no está disponible en este momento. No mostramos cifras estimadas."
-        }}
-      </p>
-    </div>
-    <p class="small muted-text">
-      Usamos un identificador aleatorio en este navegador para evitar contar
-      cada recarga como una persona nueva. No pedimos tu nombre ni correo. Otro
-      dispositivo o borrar los datos puede contar como otra visita única.
-    </p>
-    <button
-      v-if="statsState === 'offline'"
-      class="button primary"
-      @click="loadStats()"
-    >
-      Volver a intentar <Icon name="reset" :size="18" /></button
-  ></Modal>
   <LessonModal />
   <StudentCheck />
   <ExternalReturn />

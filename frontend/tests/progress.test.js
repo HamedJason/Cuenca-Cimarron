@@ -98,7 +98,7 @@ describe("Contador de la comunidad", () => {
     await flushPromises();
     return wrapper;
   };
-  it("muestra únicamente datos de la API y reutiliza identificadores al recargar", async () => {
+  it("registra la visita y reutiliza identificadores al recargar", async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
       json: async () => ({ unique_visitors: 12, total_visits: 20 }),
@@ -107,32 +107,21 @@ describe("Contador de la comunidad", () => {
     // Solo cuentan las llamadas del contador: el sitio también pregunta si hay alumno con sesión.
     const visitCalls = () => fetchMock.mock.calls.filter(([url]) => url === "/api/visits");
     const first = await mountApp();
-    expect(first.find(".visits-tag").text()).toContain("12 visitas únicas");
     const firstPayload = JSON.parse(visitCalls()[0][1].body);
     first.unmount();
     const second = await mountApp();
     expect(JSON.parse(visitCalls()[1][1].body)).toEqual(firstPayload);
-    await second.find(".visits-tag").trigger("click");
-    await flushPromises();
-    expect(second.find(".metrics").text()).toContain("20");
     second.unmount();
     vi.unstubAllGlobals();
   });
-  it("ante un fallo no presenta cifras ficticias y permite reintentar", async () => {
+  it("el pie ya no muestra las visitas y deja Escuelas abajo de las redes", async () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
     const wrapper = await mountApp();
-    expect(wrapper.find(".visits-tag").text()).toContain(
-      "Contador no disponible",
-    );
-    await wrapper.find(".visits-tag").trigger("click");
-    await flushPromises();
-    expect(wrapper.find("dialog").text()).toContain(
-      "No mostramos cifras estimadas",
-    );
-    expect(wrapper.find(".metrics").exists()).toBe(false);
-    expect(wrapper.find("dialog button.primary").text()).toContain(
-      "Volver a intentar",
-    );
+    const footer = wrapper.find("footer");
+    expect(footer.text()).not.toContain("visitas únicas");
+    expect(footer.text()).not.toContain("Aviso de privacidad");
+    const id = footer.find(".footer-id");
+    expect(id.find(".social-links + .footer-schools").text()).toBe("Escuelas");
     wrapper.unmount();
     vi.unstubAllGlobals();
   });

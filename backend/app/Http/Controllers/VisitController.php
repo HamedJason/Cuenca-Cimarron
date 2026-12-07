@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\VisitGoal;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -32,9 +33,12 @@ class VisitController extends Controller
 
     public function stats(): JsonResponse
     {
+        $visitors = DB::table('visitors')->count();
+
         return response()->json([
-            'unique_visitors' => DB::table('visitors')->count(),
+            'unique_visitors' => $visitors,
             'total_visits' => DB::table('visits')->count(),
+            ...VisitGoal::current($visitors),
         ])->header('Cache-Control', 'no-store');
     }
 }

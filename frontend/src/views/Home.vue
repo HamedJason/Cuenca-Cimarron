@@ -31,8 +31,12 @@ import { useVisits } from "../composables/useVisits";
 // App.vue registra la visita; aquí solo se lee la cifra.
 const { stats, statsState } = useVisits();
 const shownCount = ref(0);
-// Meta de la cuenca: la siguiente cifra redonda que falta por llenar
-const goal = computed(() => metaPara(stats.value?.unique_visitors ?? 0));
+// Meta de la cuenca: la pone el servidor (2,500 y luego de 500 en 500).
+// Al llegar se festeja dos días y después se abre la siguiente.
+const goal = computed(() =>
+  Number.isInteger(stats.value?.goal) ? stats.value.goal : metaPara(stats.value?.unique_visitors ?? 0),
+);
+const goalReached = computed(() => stats.value?.goal_reached === true);
 const reduceMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
   document.documentElement.classList.contains("motion-off");
@@ -54,6 +58,15 @@ watch(
   (value) => Number.isInteger(value) && countUp(value),
   { immediate: true },
 );
+// Quiénes somos: se ve el resumen y el botón abre la historia completa.
+// Al cerrarla se regresa al inicio de la sección para no quedar a media página.
+const historiaAbierta = ref(false);
+function toggleHistoria(event) {
+  historiaAbierta.value = !historiaAbierta.value;
+  if (!historiaAbierta.value) {
+    event.currentTarget.closest(".aula-intro")?.scrollIntoView({ block: "start", behavior: reduceMotion() ? "auto" : "smooth" });
+  }
+}
 // Compartir: menú del teléfono si existe; si no, se copia el enlace.
 const shareState = ref("");
 async function shareSite() {
@@ -254,15 +267,57 @@ const stationMapHref = (item) =>
       <div class="wrap aula-row">
         <div class="aula-text">
           <span class="label">Quiénes somos</span>
-          <h2 id="titulo-equipo" class="section-title">Nació en las aulas cimarronas</h2>
-          <p>
-            Cuenca Cimarrona empezó como un reto de clase en la Facultad de
-            Ciencias Químicas e Ingeniería de la UABC. Cada equipo pensó cómo
-            ayudar a las familias de Baja California a prepararse para las lluvias de El Niño
+          <h2 id="titulo-equipo" class="section-title">Nació de un debate en clase</h2>
+          <p v-show="!historiaAbierta">
+            Todo empezó con una pregunta en clase: ¿qué tan preparadas están las familias
+            de Baja California para el fenómeno de El Niño? Nos dimos cuenta de que los
+            folletos se olvidan rápido. Por eso hicimos algo distinto: juegos, simuladores
+            y guías que se pueden jugar y compartir.
           </p>
-          <p>
-            De ahí salieron los juegos, las guías y este sitio. Todo es gratis
-          </p>
+          <div v-show="historiaAbierta" id="historia-completa" class="aula-historia">
+            <p>
+              Cuenca Cimarrona surgió del proyecto de prevención ante riesgos
+              hidrometeorológicos que impulsan en la UABC el Dr. Carlos Vera Hernández,
+              el Dr. Mauricio Sánchez Herrera y el Mtro. Marcel Carmona Escalante. La
+              chispa apareció en un debate de la materia Emprendimiento y Liderazgo de la
+              Facultad de Ciencias Químicas e Ingeniería. El tema era El Niño: ¿qué tan
+              preparadas están las familias de Baja California para las lluvias que vienen?
+            </p>
+            <p>
+              La conclusión fue clara: la información de prevención casi siempre llega
+              igual, en folletos y pláticas que se escuchan y se olvidan. Decidimos hacerlo
+              distinto, con el Diseño Universal para el Aprendizaje, para que cualquier
+              persona pueda entender y prepararse sin importar su edad o cómo aprende mejor.
+            </p>
+            <span class="label">Hecho por estudiantes</span>
+            <h3 class="aula-subtitulo">Cada equipo rompió el molde</h3>
+            <p>
+              Nadie recibió una receta. Cada equipo partió de lo que sabe hacer y lo
+              convirtió en prevención: unos programaron simuladores, otros diseñaron juegos,
+              guías o retos, y otros usaron datos para entender dónde y cómo afectan las
+              lluvias.
+            </p>
+            <p>
+              El resultado no se parece a un folleto. Son herramientas que se juegan, se
+              exploran y se comparten, creadas por jóvenes que decidieron que prepararse
+              para una emergencia también puede ser algo que la gente quiera hacer.
+            </p>
+            <p>
+              Antes de llegar a ti, el contenido fue revisado y aprobado por Protección
+              Civil, Bomberos y Cruz Roja.
+            </p>
+            <p>De ahí salieron los juegos, las guías y este sitio. Todo es gratis.</p>
+          </div>
+          <button
+            class="button secondary aula-mas"
+            type="button"
+            aria-controls="historia-completa"
+            :aria-expanded="historiaAbierta"
+            @click="toggleHistoria"
+          >
+            {{ historiaAbierta ? "Mostrar menos" : "Conocer más" }}
+            <Icon name="chevron" :size="20" :class="{ 'is-open': historiaAbierta }" />
+          </button>
         </div>
         <AulaCarrusel :slides="aulaFotos" />
       </div>
@@ -294,7 +349,13 @@ const stationMapHref = (item) =>
           </ul>
         </div>
         <div class="purpose-counter" aria-live="polite">
-          <CuencaNivel class="counter-cuenca" :value="shownCount" :loading="statsState === 'loading'" />
+          <CuencaNivel
+            class="counter-cuenca"
+            :value="shownCount"
+            :goal="goal"
+            :full="goalReached"
+            :loading="statsState === 'loading'"
+          />
           <div class="counter-body">
             <p v-if="statsState === 'ready'" class="counter-number">
               {{ shownCount.toLocaleString("es-MX") }}
@@ -309,7 +370,12 @@ const stationMapHref = (item) =>
                   : "personas ya se están preparando"
               }}
             </p>
-            <p v-if="statsState === 'ready'" class="counter-note">
+            <p v-if="statsState === 'ready' && goalReached" class="counter-note counter-party">
+              <strong>¡Lo logramos!</strong> Llenamos la cuenca con
+              {{ goal.toLocaleString("es-MX") }} visitas. Gracias por compartir, muy pronto
+              vamos por {{ (goal + 500).toLocaleString("es-MX") }}
+            </p>
+            <p v-else-if="statsState === 'ready'" class="counter-note">
               Cada visita es una gota. Llenemos la cuenca con
               {{ goal.toLocaleString("es-MX") }}: faltan {{ (goal - stats.unique_visitors).toLocaleString("es-MX") }}
             </p>

@@ -6,13 +6,18 @@ import { metaPara } from "./cuencaMeta";
 
 const props = defineProps({
   value: { type: Number, default: 0 },
+  // Meta que manda el servidor. Sin ella se calcula como antes.
+  goal: { type: Number, default: 0 },
+  // true durante los días de festejo: la cuenca se ve llena
+  full: { type: Boolean, default: false },
   // true mientras llega la cifra: el agua se queda abajo y las gotas siguen cayendo
   loading: { type: Boolean, default: false },
 });
 
-const meta = computed(() => metaPara(props.value));
+const meta = computed(() => props.goal || metaPara(props.value));
 const share = computed(() => {
   if (props.loading) return 0.06;
+  if (props.full) return 1;
   return Math.min(0.94, Math.max(0.06, props.value / meta.value));
 });
 // El vaso de la cuenca va de y = 30 (borde) a y = 104 (fondo)
@@ -27,7 +32,7 @@ const percent = computed(() => Math.round(share.value * 100));
     class="cuenca-nivel"
     viewBox="0 0 200 120"
     role="img"
-    :aria-label="loading ? 'Cuenca cargando' : `La cuenca va al ${percent} por ciento de la meta de ${meta.toLocaleString('es-MX')} personas`"
+    :aria-label="loading ? 'Cuenca cargando' : full ? `La cuenca se llenó con la meta de ${meta.toLocaleString('es-MX')} personas` : `La cuenca va al ${percent} por ciento de la meta de ${meta.toLocaleString('es-MX')} personas`"
   >
     <defs>
       <clipPath id="cuenca-marco">

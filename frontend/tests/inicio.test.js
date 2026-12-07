@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { mount } from "@vue/test-utils";
+import CuencaNivel from "../src/components/CuencaNivel.vue";
 import { mezclar, juegosAlAzar } from "../src/juegosAlAzar";
 import { games } from "../src/data";
 import { metaPara, metaAnterior } from "../src/components/cuencaMeta";
@@ -23,6 +25,13 @@ describe("Cuenca de visitas", () => {
     expect(metaPara(3200)).toBe(5000);
     expect(metaAnterior(3200)).toBe(2500);
     expect(metaPara(1200000)).toBe(2000000);
+  });
+  it("usa la meta del servidor y se ve llena en los días de festejo", () => {
+    const normal = mount(CuencaNivel, { props: { value: 1250, goal: 2500 } });
+    expect(normal.attributes("aria-label")).toContain("50 por ciento de la meta de 2,500");
+    const festejo = mount(CuencaNivel, { props: { value: 2510, goal: 2500, full: true } });
+    expect(festejo.attributes("aria-label")).toContain("se llenó con la meta de 2,500");
+    expect(festejo.find(".cn-water").attributes("y")).toBe("30");
   });
 });
 

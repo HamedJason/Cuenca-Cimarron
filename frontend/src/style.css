@@ -996,36 +996,6 @@ input[type="checkbox"]:checked:hover {
   border-top: 1px solid var(--line);
   display: flex;
 }
-.visits-tag {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 6px 14px;
-  border: 2px solid var(--control-line);
-  border-radius: 12px;
-  background: var(--surface);
-  font-size: 15px;
-  white-space: nowrap;
-  color: var(--muted);
-}
-.visits-tag:hover {
-  border-color: var(--uabc-green);
-  color: var(--title);
-}
-.visits-tag b {
-  color: var(--title);
-}
-/* El punto indica si el contador respondió: verde con datos, gris sin ellos. */
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--uabc-green);
-}
-.status-dot.muted {
-  background: #9aa39e;
-}
 .skip-link {
   position: fixed;
   top: -100px;
@@ -3486,10 +3456,11 @@ article.game-card .game-card-body {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.footer-tools {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+/* Escuelas abajo de las redes, en el pie */
+.footer-schools {
+  gap: 8px;
+  margin-top: 14px;
+  font-weight: 700;
 }
 
 /* Botón flotante "Aprende jugando": amarillo UABC, mando y un brinco cartoon cada 5 s */
@@ -3880,8 +3851,7 @@ article.game-card .game-card-body {
     text-decoration-color: var(--uabc-gold);
     text-decoration-thickness: 4px;
   }
-  .footer-link:hover,
-  .visits-tag:hover {
+  .footer-link:hover {
     background: var(--green-tint);
     box-shadow: 0 3px 0 var(--shadow);
   }
@@ -3913,7 +3883,6 @@ article.game-card .game-card-body {
 /* En celular: respuesta inmediata al tocar */
 .secondary:active,
 .footer-link:active,
-.visits-tag:active,
 .menu-toggle:active {
   background: var(--green-tint);
 }
@@ -5319,6 +5288,12 @@ a.game-card:active,
 .counter-note {
   color: var(--gold-tint);
   font-size: 16px;
+}
+/* Días de festejo al llenar la meta de visitas */
+.counter-party strong {
+  display: block;
+  color: var(--uabc-gold);
+  font-size: 22px;
 }
 .counter-share {
   margin-top: 12px;
@@ -8544,7 +8519,7 @@ html.splash-open {
   background: #fff;
   color: var(--uabc-green);
 }
-.footer :is(.footer-link, .visits-tag):hover {
+.footer .footer-link:hover {
   border-color: #fff;
   color: #fff;
 }
@@ -11109,6 +11084,31 @@ details.call-more {
   color: var(--ink);
   font-size: 19px;
   line-height: 1.5;
+}
+.aula-historia .label {
+  display: inline-block;
+  margin-top: 26px;
+}
+.aula-subtitulo {
+  margin-top: 4px;
+  color: var(--title);
+  font-size: 24px;
+  line-height: 1.2;
+}
+.aula-mas {
+  margin-top: 20px;
+}
+.aula-mas svg {
+  transform: rotate(90deg);
+  transition: transform 0.2s;
+}
+.aula-mas svg.is-open {
+  transform: rotate(-90deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .aula-mas svg {
+    transition: none;
+  }
 }
 @media (max-width: 860px) {
   .aula-row {

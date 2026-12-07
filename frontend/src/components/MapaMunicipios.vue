@@ -55,7 +55,21 @@ function onKey(event, id) {
       <path class="mapa-shape" :d="m.d" />
       <line v-if="m.label.linea" class="mapa-line" :x1="m.cx" :y1="m.cy" :x2="m.label.x + (m.label.anchor === 'end' ? 4 : 0)" :y2="m.label.y - 6" />
       <circle class="mapa-pin" :cx="m.cx" :cy="m.cy" r="4.5" />
-      <text class="mapa-label" :x="m.label.x" :y="m.label.y" :text-anchor="m.label.anchor">{{ m.nombre }}</text>
+    </g>
+    <!-- Los nombres van en una capa aparte, después de todos los municipios,
+         para que ningún contorno vecino los tape (pasaba con Ensenada y San Quintín) -->
+    <g class="mapa-nombres" aria-hidden="true">
+      <text
+        v-for="m in lugares"
+        :key="m.id"
+        :class="['mapa-label', { on: m.id === selected, hover: m.id === hover }]"
+        :x="m.label.x"
+        :y="m.label.y"
+        :text-anchor="m.label.anchor"
+        @click="emit('choose', m.id)"
+        @pointerenter="hover = m.id"
+        @pointerleave="hover = null"
+      >{{ m.nombre }}</text>
     </g>
   </svg>
 </template>
@@ -111,8 +125,11 @@ function onKey(event, id) {
   stroke-width: 5px;
   stroke-linejoin: round;
 }
-.mapa-muni.hover .mapa-label,
-.mapa-muni.on .mapa-label {
+.mapa-label {
+  cursor: pointer;
+}
+.mapa-label.hover,
+.mapa-label.on {
   fill: #00723f;
   text-decoration: underline;
 }
