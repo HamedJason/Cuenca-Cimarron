@@ -169,7 +169,9 @@ describe("Datos por municipio", () => {
     const pines = Object.fromEntries(
       municipios.map((m) => [m.id, todas.flatMap((lista) => estacionesDe(m, lista)).filter((s) => s.lat).length]),
     );
-    expect(pines).toEqual({ tijuana: 36, rosarito: 5, tecate: 4, ensenada: 4, mexicali: 10, "san-quintin": 3, "san-felipe": 0 });
+    // Todos los lugares de la lista tienen punto en el mapa (algunos aproximados)
+    expect(pines).toEqual({ tijuana: 37, rosarito: 7, tecate: 7, ensenada: 9, mexicali: 31, "san-quintin": 4, "san-felipe": 3 });
+    for (const lista of todas) expect(lista.every((s) => typeof s.lat === "number" && typeof s.lng === "number")).toBe(true);
     for (const m of municipios) {
       const [oeste, norte, este, sur] = m.caja;
       for (const lista of [emergency.fireStations, emergency.policeStations, emergency.redCrossStations]) {

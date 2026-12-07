@@ -9,10 +9,8 @@ const props = defineProps({
   mapHref: { type: Function, required: true },
   // Dónde está la persona (solo si tocó "Usar mi ubicación")
   here: { type: Object, default: null },
-  // Centro de la ciudad cabecera [lat, lng] y radio en km de lo que se ve al abrir.
-  // Sin city se encuadran todos los puntos.
+  // Centro de la ciudad cabecera [lat, lng], para encuadrar cuando hay un solo punto o ninguno
   city: { type: Array, default: null },
-  cityKm: { type: Number, default: 10 },
 });
 
 const el = ref(null);
@@ -49,6 +47,7 @@ function popup(item) {
     <small class="map-pop-kind">${kindLabel[item.kind]}${item.city ? ` · ${escape(item.city)}` : ""}</small>
     <strong>${escape(item.name)}</strong>
     ${item.area ? `<span>${escape(item.area)}</span>` : ""}
+    ${item.approx ? `<small class="map-pop-approx">Ubicación aproximada, confirma la dirección al llamar</small>` : ""}
     ${calls}
     <a class="map-pop-route" href="${props.mapHref(item)}" target="_blank" rel="noopener">Cómo llegar</a>
   </div>`;
@@ -103,27 +102,16 @@ function draw(fit) {
   if (fit) fitAll();
 }
 
-// Distancia aproximada en km (para saber qué puntos están en la ciudad)
-function km(a, b) {
-  const dy = (a.lat - b.lat) * 111;
-  const dx = (a.lng - b.lng) * 111 * Math.cos(((a.lat + b.lat) / 2) * (Math.PI / 180));
-  return Math.hypot(dx, dy);
-}
-
 // Con tu ubicación: se acerca a ti y a los tres lugares más cercanos (la lista ya viene ordenada).
-// Sin ella y con ciudad: encuadra los puntos de la ciudad cabecera. Los del valle o de otros
-// poblados aparecen al alejar. Si en la ciudad hay menos de dos, se encuadra el centro con ese
-// punto, con zoom de ciudad.
-// Sin ciudad (Tijuana): muestra todos los puntos.
+// Sin ella: encuadra todos los puntos del municipio, también los del valle y otros poblados, para
+// que ninguno quede fuera del mapa al abrir. Con un solo punto se encuadra con el centro de la
+// ciudad cabecera, con zoom de ciudad.
 function fitAll() {
   const points = props.stations.filter((item) => item.lat);
   const center = props.city && { lat: props.city[0], lng: props.city[1] };
   let focus = points;
   if (props.here) focus = [props.here, ...points.slice(0, 3)];
-  else if (center) {
-    focus = points.filter((item) => km(item, center) <= props.cityKm);
-    if (focus.length < 2) focus = [center, ...focus];
-  }
+  else if (center && points.length < 2) focus = [center, ...points];
   if (!focus.length) {
     if (center) map.setView([center.lat, center.lng], 13);
     return;

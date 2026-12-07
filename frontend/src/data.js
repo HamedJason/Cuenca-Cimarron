@@ -225,7 +225,7 @@ export const emergency = {
   fireStationsUrl: "https://bomberos.tijuana.gob.mx/central.aspx",
   fireStations: [
     { id: "central", name: "Central de Bomberos", area: "Zona Norte", address: "Ave. Aldrete y Madero 8298", phone: "664 685 5555", lat: 32.539306, lng: -117.035378 },
-    { id: "estacion-1", name: "Estación 1", area: "Zona Centro", address: "Calle Emiliano Zapata y Ave. 5 de Mayo 7560", phone: "664 685 5556" },
+    { id: "estacion-1", name: "Estación 1", area: "Zona Centro", address: "Calle Emiliano Zapata y Ave. 5 de Mayo 7560", phone: "664 685 5556", lat: 32.531185, lng: -117.044875 },
     { id: "estacion-2", name: "Estación 2", area: "La Mesa", address: "Calle Baburias 500, Fracc. Anáhuac", phone: "664 622 0391", lat: 32.506928, lng: -116.976146 },
     { id: "estacion-3", name: "Estación 3", area: "El Florido", address: "Olivos y Camino Vecinal", phone: "664 629 3130", lat: 32.447903, lng: -116.885211 },
     { id: "estacion-4", name: "Estación 4", area: "Ciudad Industrial Mesa de Otay", address: "Blvd. Industrial s/n", phone: "664 623 4164", lat: 32.537408, lng: -116.921998 },
@@ -246,49 +246,51 @@ export const emergency = {
     { id: "forestal", name: "Estación Forestal", lat: 32.461893, lng: -116.880513 },
     { id: "campo-de-entrenamiento", name: "Campo de Entrenamiento", lat: 32.458231, lng: -116.820471 },
     // Rosarito: ubicación de OpenStreetMap (revisada el 16 de noviembre de 2026).
-    // La estación del centro es la Central (El Imparcial, junio de 2026). La Estación 2 no tiene
-    // ubicación publicada.
+    // La estación del centro es la Central (El Imparcial, junio de 2026). La Estación 2 y la oficina
+    // no tienen ubicación publicada: van con punto aproximado (approx) en el centro de Rosarito y
+    // en la Central, y "Cómo llegar" busca por nombre.
     { id: "rosarito-bomberos-centro", city: "Rosarito", name: "Bomberos Rosarito, Estación Central", area: "Zona Centro, Rosarito", address: "Calle Mar del Norte, junto a la Cruz Roja", phone: "661 612 7654", lat: 32.342011, lng: -117.056078 },
-    { id: "rosarito-bomberos-2", city: "Rosarito", name: "Bomberos Rosarito, Estación 2", phone: "661 612 0415" },
-    { id: "rosarito-pc-bomberos", city: "Rosarito", office: true, name: "Dirección de Protección Civil y Bomberos", note: "Oficina", phone: "661 613 1145" },
+    { id: "rosarito-bomberos-2", city: "Rosarito", name: "Bomberos Rosarito, Estación 2", phone: "661 612 0415", lat: 32.365166, lng: -117.055792, approx: true },
+    { id: "rosarito-pc-bomberos", city: "Rosarito", office: true, name: "Dirección de Protección Civil y Bomberos", note: "Oficina", phone: "661 613 1145", lat: 32.342011, lng: -117.056078, approx: true },
     // Otros municipios. Teléfonos y domicilios del directorio de emergencias por municipio
     // (sitios de los ayuntamientos y del Estado, consulta del 27 de noviembre de 2026).
     // Mexicali: anexo municipal de 2024 con el directorio de estaciones (págs. 11 a 13), también
     // las del valle. https://www.mexicali.gob.mx/transparencia/administracion/licitaciones/2024/pdf/CONTRATOFUMIGACION6982150.pdf
     // Ensenada y Tecate: guía de Educación BC 2025. San Felipe: directorio general del Ayuntamiento.
     // Ubicaciones de OpenStreetMap (revisadas el 1 de diciembre de 2026), solo las que coinciden en
-    // nombre o calle con el domicilio publicado. Las demás salen en la lista sin punto en el mapa
-    // y "Cómo llegar" busca por dirección.
+    // nombre o calle con el domicilio publicado. Las demás se ubicaron con Nominatim de OpenStreetMap
+    // el 7 de diciembre de 2026: el cruce de calles cuando existe, si no la calle, la colonia o el
+    // poblado (approx: true). Los aproximados avisan en el mapa y "Cómo llegar" busca por dirección.
     // Son teléfonos publicados, no se llamó a ninguno. En una emergencia se marca al 911.
-    { id: "mexicali-central", city: "Mexicali", name: "Central de Bomberos", address: "Blvd. Lázaro Cárdenas 1601", phone: "686 561 8212" },
+    { id: "mexicali-central", city: "Mexicali", name: "Central de Bomberos", address: "Blvd. Lázaro Cárdenas 1601", phone: "686 561 8212", lat: 32.624454, lng: -115.458424, approx: true },
     { id: "mexicali-1", city: "Mexicali", name: "Estación 1", area: "Parque Vicente Guerrero", address: "Alfonso Esquer Sandez s/n", phone: "686 554 6450", lat: 32.6521601, lng: -115.4718473 },
-    { id: "mexicali-2", city: "Mexicali", name: "Estación 2", area: "Pueblo Nuevo", address: "Tuxtla Gutiérrez y Querétaro", phone: "686 554 1188" },
+    { id: "mexicali-2", city: "Mexicali", name: "Estación 2", area: "Pueblo Nuevo", address: "Tuxtla Gutiérrez y Querétaro", phone: "686 554 1188", lat: 32.651294, lng: -115.496749 },
     { id: "mexicali-3", city: "Mexicali", name: "Estación 3", area: "González Ortega", address: "Calzada Robledo s/n", phone: "686 563 5944", lat: 32.587742, lng: -115.4004968 },
-    { id: "mexicali-4", city: "Mexicali", name: "Estación 4", area: "Independencia", address: "Calzada Independencia y Río Mocorito", phone: "686 566 1555" },
+    { id: "mexicali-4", city: "Mexicali", name: "Estación 4", area: "Independencia", address: "Calzada Independencia y Río Mocorito", phone: "686 566 1555", lat: 32.638389, lng: -115.434604 },
     { id: "mexicali-5", city: "Mexicali", name: "Estación 5", area: "Col. Baja California", address: "Michoacán y Bahía de los Ángeles", phone: "686 553 2877", lat: 32.6563671, lng: -115.5160405 },
-    { id: "mexicali-14", city: "Mexicali", name: "Estación 14", area: "Santa Isabel", address: "Prolongación Blvd. Lázaro Cárdenas, col. Los Milagros", phone: "686 563 8300" },
-    { id: "mexicali-23", city: "Mexicali", name: "Estación 23", area: "Quintas del Rey", address: "Av. Torino y Puente la Reyna", phone: "686 837 9122" },
-    { id: "mexicali-24", city: "Mexicali", name: "Estación 24", area: "Zona noroeste", address: "Imperio Germánico y Frontera Norte, col. Imperial", phone: "686 516 7954" },
-    { id: "mexicali-16", city: "Mexicali", name: "Estación 16", area: "Hermosillo", address: "Av. Lázaro Cárdenas entre Hidalgo y Juárez", phone: "686 107 6933" },
-    { id: "mexicali-13", city: "Mexicali", name: "Estación 13", area: "Col. Progreso", address: "Esteban Cantú y Abelardo L. Rodríguez", phone: "686 838 8315" },
-    { id: "mexicali-18", city: "Mexicali", name: "Estación 18", area: "Sansón Flores", address: "Carretera a San Felipe km 19", phone: "686 837 8778" },
-    { id: "mexicali-17", city: "Mexicali", name: "Estación 17", area: "La Hechicera", address: "Carretera Federal 2 km 28", phone: "658 596 1607" },
-    { id: "mexicali-21", city: "Mexicali", name: "Estación 21", area: "El Faro", address: "Carretera a San Felipe km 38.5" },
-    { id: "mexicali-11", city: "Mexicali", name: "Estación 11", area: "Estación Delta", address: "Melchor Ocampo y Sánchez Taboada", phone: "686 837 8898" },
-    { id: "mexicali-19", city: "Mexicali", name: "Estación 19", area: "Ejido Nuevo León", address: "Blvd. Saltillo, carreteras 1 y 2", phone: "686 516 0507" },
-    { id: "mexicali-22", city: "Mexicali", name: "Estación 22", area: "Michoacán de Ocampo", address: "Carretera Estatal 2 s/n", phone: "686 516 0501" },
-    { id: "mexicali-6", city: "Mexicali", name: "Estación 6", area: "Ciudad Morelos", address: "Carretera Estatal 6 y Calle Álvaro Obregón", phone: "658 514 7173" },
-    { id: "mexicali-12", city: "Mexicali", name: "Estación 12", area: "Col. Carranza", address: "Carretera Estatal 4", phone: "658 514 5190" },
-    { id: "mexicali-8", city: "Mexicali", name: "Estación 8", area: "Benito Juárez", address: "Av. Vicente Guerrero s/n", phone: "658 517 4222" },
-    { id: "mexicali-9", city: "Mexicali", name: "Estación 9", area: "Guadalupe Victoria", address: "Av. Hidalgo y Calle 8", phone: "658 516 2314" },
-    { id: "mexicali-10", city: "Mexicali", name: "Estación 10", area: "Colonias Nuevas", address: "Av. Colombia entre 3a. y 4a., km 57", phone: "653 151 3006" },
-    { id: "mexicali-7", city: "Mexicali", name: "Estación 7", area: "Los Algodones", address: "Av. B y Calle Sexta", phone: "658 517 7777" },
+    { id: "mexicali-14", city: "Mexicali", name: "Estación 14", area: "Santa Isabel", address: "Prolongación Blvd. Lázaro Cárdenas, col. Los Milagros", phone: "686 563 8300", lat: 32.621374, lng: -115.569807, approx: true },
+    { id: "mexicali-23", city: "Mexicali", name: "Estación 23", area: "Quintas del Rey", address: "Av. Torino y Puente la Reyna", phone: "686 837 9122", lat: 32.58843, lng: -115.475634, approx: true },
+    { id: "mexicali-24", city: "Mexicali", name: "Estación 24", area: "Zona noroeste", address: "Imperio Germánico y Frontera Norte, col. Imperial", phone: "686 516 7954", lat: 32.660868, lng: -115.381746, approx: true },
+    { id: "mexicali-16", city: "Mexicali", name: "Estación 16", area: "Hermosillo", address: "Av. Lázaro Cárdenas entre Hidalgo y Juárez", phone: "686 107 6933", lat: 32.512733, lng: -114.92736, approx: true },
+    { id: "mexicali-13", city: "Mexicali", name: "Estación 13", area: "Col. Progreso", address: "Esteban Cantú y Abelardo L. Rodríguez", phone: "686 838 8315", lat: 32.581793, lng: -115.583856, approx: true },
+    { id: "mexicali-18", city: "Mexicali", name: "Estación 18", area: "Sansón Flores", address: "Carretera a San Felipe km 19", phone: "686 837 8778", lat: 32.442222, lng: -115.373056, approx: true },
+    { id: "mexicali-17", city: "Mexicali", name: "Estación 17", area: "La Hechicera", address: "Carretera Federal 2 km 28", phone: "658 596 1607", lat: 32.54911, lng: -115.14601, approx: true },
+    { id: "mexicali-21", city: "Mexicali", name: "Estación 21", area: "El Faro", address: "Carretera a San Felipe km 38.5", lat: 32.270765, lng: -115.32183, approx: true },
+    { id: "mexicali-11", city: "Mexicali", name: "Estación 11", area: "Estación Delta", address: "Melchor Ocampo y Sánchez Taboada", phone: "686 837 8898", lat: 32.356213, lng: -115.195653 },
+    { id: "mexicali-19", city: "Mexicali", name: "Estación 19", area: "Ejido Nuevo León", address: "Blvd. Saltillo, carreteras 1 y 2", phone: "686 516 0507", lat: 32.410671, lng: -115.189021, approx: true },
+    { id: "mexicali-22", city: "Mexicali", name: "Estación 22", area: "Michoacán de Ocampo", address: "Carretera Estatal 2 s/n", phone: "686 516 0501", lat: 32.464788, lng: -115.309215, approx: true },
+    { id: "mexicali-6", city: "Mexicali", name: "Estación 6", area: "Ciudad Morelos", address: "Carretera Estatal 6 y Calle Álvaro Obregón", phone: "658 514 7173", lat: 32.630514, lng: -114.857867, approx: true },
+    { id: "mexicali-12", city: "Mexicali", name: "Estación 12", area: "Col. Carranza", address: "Carretera Estatal 4", phone: "658 514 5190", lat: 32.232222, lng: -115.167316, approx: true },
+    { id: "mexicali-8", city: "Mexicali", name: "Estación 8", area: "Benito Juárez", address: "Av. Vicente Guerrero s/n", phone: "658 517 4222", lat: 32.568405, lng: -114.994789, approx: true },
+    { id: "mexicali-9", city: "Mexicali", name: "Estación 9", area: "Guadalupe Victoria", address: "Av. Hidalgo y Calle 8", phone: "658 516 2314", lat: 32.288175, lng: -115.101915 },
+    { id: "mexicali-10", city: "Mexicali", name: "Estación 10", area: "Colonias Nuevas", address: "Av. Colombia entre 3a. y 4a., km 57", phone: "653 151 3006", lat: 32.194043, lng: -114.998478, approx: true },
+    { id: "mexicali-7", city: "Mexicali", name: "Estación 7", area: "Los Algodones", address: "Av. B y Calle Sexta", phone: "658 517 7777", lat: 32.715709, lng: -114.734113 },
     { id: "ensenada-centro", city: "Ensenada", name: "Estación Centro", area: "Zona Centro", address: "Álvaro Obregón 263", phone: "646 178 2222", lat: 31.8668003, lng: -116.6286561 },
-    { id: "ensenada-5", city: "Ensenada", name: "Estación 5", phone: "646 155 9398" },
-    { id: "ensenada-san-vicente", city: "Ensenada", name: "Base San Vicente", area: "San Vicente", phone: "646 108 5737" },
-    { id: "tecate-central", city: "Tecate", name: "Central de Bomberos", phone: "665 654 1711" },
+    { id: "ensenada-5", city: "Ensenada", name: "Estación 5", phone: "646 155 9398", lat: 31.865889, lng: -116.602983, approx: true },
+    { id: "ensenada-san-vicente", city: "Ensenada", name: "Base San Vicente", area: "San Vicente", phone: "646 108 5737", lat: 31.325389, lng: -116.247116, approx: true },
+    { id: "tecate-central", city: "Tecate", name: "Central de Bomberos", phone: "665 654 1711", lat: 32.565383, lng: -116.629879, approx: true },
     { id: "tecate-club-rotario", city: "Tecate", name: "Subestación Club Rotario", area: "Benito Juárez", address: "Calle Tercera 11", lat: 32.5579093, lng: -116.6318376 },
-    { id: "tecate-valle-de-las-palmas", city: "Tecate", name: "Estación Valle de las Palmas", area: "Valle de las Palmas" },
+    { id: "tecate-valle-de-las-palmas", city: "Tecate", name: "Estación Valle de las Palmas", area: "Valle de las Palmas", lat: 32.370439, lng: -116.621384, approx: true },
     // Estaciones que están en OpenStreetMap y no en el directorio (OpenStreetMap, consulta del
     // 1 de diciembre de 2026). No tienen teléfono propio publicado: se pide ayuda al 911.
     { id: "tecate-defensores", city: "Tecate", name: "Estación de bomberos, Blvd. Defensores", area: "Centro", address: "Blvd. Defensores de Baja California", lat: 32.5738663, lng: -116.6182901 },
@@ -296,7 +298,7 @@ export const emergency = {
     { id: "ensenada-valle-de-guadalupe", city: "Ensenada", name: "Estación de bomberos, Valle de Guadalupe", area: "Francisco Zarco", address: "Carretera Tecate–El Sauzal", lat: 32.105377, lng: -116.5572381 },
     { id: "rosarito-distrito-federal", city: "Rosarito", name: "Estación de bomberos, Calle Distrito Federal", area: "Rosarito", address: "Calle Distrito Federal", lat: 32.3646832, lng: -117.0517249 },
     { id: "san-quintin-bomberos", city: "San Quintín", name: "Estación de Bomberos San Quintín", area: "Lázaro Cárdenas", address: "Av. General José María Morelos", lat: 30.5251188, lng: -115.9316506 },
-    { id: "san-felipe-bomberos", city: "San Felipe", name: "Bomberos y Protección Civil San Felipe", area: "Zona Centro", address: "Av. Mar Blanco 759", phone: "686 577 1182" },
+    { id: "san-felipe-bomberos", city: "San Felipe", name: "Bomberos y Protección Civil San Felipe", area: "Zona Centro", address: "Av. Mar Blanco 759", phone: "686 577 1182", lat: 31.023147, lng: -114.838609, approx: true },
   ],
   // Policía municipal: domicilios, teléfonos y ubicaciones de la página
   // "Ubica tu Delegación" de la SSPCM (revisada el 15 de noviembre de 2026).
@@ -324,11 +326,13 @@ export const emergency = {
     { id: "rosarito-policia-centro", city: "Rosarito", name: "Delegación Centro Rosarito", area: "Zona Centro, Rosarito", address: "Blvd. Benito Juárez", lat: 32.341399, lng: -117.056338 },
     // Otros municipios: directorio de emergencias por municipio (consulta del 27 de noviembre de 2026).
     // La de Mexicali está en OpenStreetMap sobre Calz. Héctor Terán Terán (revisada el 1 de diciembre
-    // de 2026). Las demás no tienen una ubicación que coincida y salen sin punto en el mapa.
+    // de 2026). Las demás van con punto aproximado (approx: true, Nominatim, 7 de diciembre de 2026):
+    // la de Tecate y la de Ensenada en la estación de policía de OpenStreetMap junto a la Central de
+    // bomberos y la de San Felipe en la de Calle Mar Bermejo.
     { id: "mexicali-seguridad", city: "Mexicali", office: true, name: "Dirección de Seguridad Pública Municipal", address: "Calz. Héctor Terán Terán", phones: ["686 558 1200"], lat: 32.6099544, lng: -115.4777327 },
-    { id: "ensenada-seguridad", city: "Ensenada", office: true, name: "Dirección de Seguridad Pública", phones: ["646 182 3000"] },
-    { id: "tecate-seguridad", city: "Tecate", office: true, name: "Seguridad Pública y Tránsito", phones: ["665 654 4782"] },
-    { id: "san-felipe-policia", city: "San Felipe", office: true, name: "Policía Municipal San Felipe", phones: ["686 577 1134"] },
+    { id: "ensenada-seguridad", city: "Ensenada", office: true, name: "Dirección de Seguridad Pública", phones: ["646 182 3000"], lat: 31.866734, lng: -116.628719, approx: true },
+    { id: "tecate-seguridad", city: "Tecate", office: true, name: "Seguridad Pública y Tránsito", phones: ["665 654 4782"], lat: 32.57454, lng: -116.618489, approx: true },
+    { id: "san-felipe-policia", city: "San Felipe", office: true, name: "Policía Municipal San Felipe", phones: ["686 577 1134"], lat: 31.015845, lng: -114.84241, approx: true },
     // Estaciones de policía con ubicación en OpenStreetMap (consulta del 1 de diciembre de 2026).
     // Las de Mexicali también están en el anexo municipal de 2024 (pág. 11 y 12), sin teléfono propio.
     // Se dejaron fuera las casetas, la Guardia Nacional, la Fiscalía y las oficinas federales.
@@ -358,15 +362,16 @@ export const emergency = {
     // Rosarito: urgencias 24 horas desde marzo de 2026 (El Imparcial)
     { id: "cruz-roja-rosarito", city: "Rosarito", name: "Cruz Roja Rosarito, urgencias 24 horas", area: "Zona Centro, Rosarito", address: "Calle René Ortiz Campoy 100", phones: ["661 612 4068"], lat: 32.341813, lng: -117.056189 },
     // Otros municipios: directorio de emergencias por municipio (consulta del 27 de noviembre de 2026).
-    // Tecate con ubicación de OpenStreetMap (revisada el 1 de diciembre de 2026). Las demás no tienen
-    // una ubicación que coincida y salen sin punto en el mapa.
-    { id: "cruz-roja-mexicali", city: "Mexicali", name: "Cruz Roja Mexicali", phones: ["686 563 6900", "686 563 6901"], note: "El 686 563 6900 es para pedir ambulancia" },
-    { id: "cruz-roja-ensenada-moderna", city: "Ensenada", name: "Cruz Roja Ensenada, Unidad Moderna", area: "Moderna", phones: ["646 174 4585"] },
-    { id: "cruz-roja-ensenada-valle-dorado", city: "Ensenada", name: "Cruz Roja Ensenada, Unidad Valle Dorado", area: "Valle Dorado", phones: ["646 176 7584"] },
+    // Tecate con ubicación de OpenStreetMap (revisada el 1 de diciembre de 2026). Las demás van con
+    // punto aproximado (approx: true, Nominatim, 7 de diciembre de 2026): Valle Dorado en Calle Lago
+    // de Texcoco (Sección Amarilla), Moderna en Av. Clark, las demás en el centro de su ciudad.
+    { id: "cruz-roja-mexicali", city: "Mexicali", name: "Cruz Roja Mexicali", phones: ["686 563 6900", "686 563 6901"], note: "El 686 563 6900 es para pedir ambulancia", lat: 32.639254, lng: -115.474727, approx: true },
+    { id: "cruz-roja-ensenada-moderna", city: "Ensenada", name: "Cruz Roja Ensenada, Unidad Moderna", area: "Moderna", phones: ["646 174 4585"], lat: 31.874338, lng: -116.634146, approx: true },
+    { id: "cruz-roja-ensenada-valle-dorado", city: "Ensenada", name: "Cruz Roja Ensenada, Unidad Valle Dorado", area: "Valle Dorado", phones: ["646 176 7584"], lat: 31.833674, lng: -116.59599, approx: true },
     { id: "cruz-roja-tecate", city: "Tecate", name: "Cruz Roja Tecate", area: "Pro-hogar", address: "Av. Benito Juárez 411", phones: ["665 521 2447"], lat: 32.5722006, lng: -116.6415577 },
-    { id: "cruz-roja-san-felipe", city: "San Felipe", name: "Cruz Roja San Felipe", phones: ["686 577 1544"] },
+    { id: "cruz-roja-san-felipe", city: "San Felipe", name: "Cruz Roja San Felipe", phones: ["686 577 1544"], lat: 31.026953, lng: -114.839607, approx: true },
     // San Quintín: el número es de 2020 y no se ha podido confirmar que siga igual.
-    { id: "cruz-roja-san-quintin", city: "San Quintín", name: "Cruz Roja San Quintín", address: "Carretera Transpeninsular km 185", phones: ["616 165 3637"], note: "Número de 2020, puede haber cambiado. En emergencia llama al 911" },
+    { id: "cruz-roja-san-quintin", city: "San Quintín", name: "Cruz Roja San Quintín", address: "Carretera Transpeninsular km 185", phones: ["616 165 3637"], note: "Número de 2020, puede haber cambiado. En emergencia llama al 911", lat: 30.561372, lng: -115.938162, approx: true },
   ],
   notices: [
     {

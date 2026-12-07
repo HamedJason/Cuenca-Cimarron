@@ -213,9 +213,10 @@ function locate() {
 // Sin dirección se busca por nombre, con "Bomberos" o "Policía" si el nombre no lo dice
 const withKind = (item) =>
   plain(item.name).includes(plain(kindLabel[item.kind])) ? item.name : `${kindLabel[item.kind]} ${item.name}`;
+// Con punto aproximado se busca por dirección, que lleva más cerca que el punto
 const stationMapHref = (item) =>
   `https://www.google.com/maps/search/?api=1&query=${
-    item.lat
+    item.lat && !item.approx
       ? `${item.lat},${item.lng}`
       : encodeURIComponent(
           [item.address ? "" : withKind(item), item.address, item.area, `${item.city ?? "Tijuana"}, B.C.`].filter(Boolean).join(", "),
