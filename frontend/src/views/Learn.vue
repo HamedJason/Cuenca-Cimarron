@@ -281,7 +281,7 @@ const facts = [
         ><span><strong>CENAPRED</strong> · Mochila de emergencia</span
         ><Icon name="external" :size="18" /></a
       ><a :href="sources.forecast" target="_blank" rel="noopener"
-        ><span><strong>SMN / CONAGUA</strong> · Avisos del clima</span
+        ><span><strong>Protección Civil BC</strong> · Pronóstico del clima</span
         ><Icon name="external" :size="18"
       /></a>
     </section>

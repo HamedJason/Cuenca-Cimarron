@@ -445,7 +445,7 @@ const stationMapHref = (item) =>
         </div>
         <div v-else>
           <h2 id="titulo-alerta">Prepárate para El Niño en {{ muni.nombre }}</h2>
-          <p>Antes de salir revisa los avisos del clima</p>
+          <p>Antes de salir revisa el pronóstico del clima</p>
         </div>
         <div class="alert-actions">
           <a
@@ -460,7 +460,7 @@ const stationMapHref = (item) =>
             :href="emergency.notices[2].url"
             target="_blank"
             rel="noopener"
-            >Avisos del clima (SMN)</a
+            >Pronóstico de Protección Civil</a
           >
         </div>
       </div>

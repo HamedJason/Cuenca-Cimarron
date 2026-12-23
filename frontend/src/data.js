@@ -155,7 +155,8 @@ export const sources = {
   backpack:
     "https://www.gob.mx/cenapred/articulos/la-seguridad-empieza-en-casa-prepara-tu-mochila-de-emergencia-228213",
   climate: "https://www.noaa.gov/understanding-el-nino",
-  forecast: "https://smn.conagua.gob.mx/",
+  // Pronóstico diario de la Coordinación Estatal de Protección Civil de Baja California
+  forecast: "https://greicom.mx/pronostico/",
   firstAid: "https://www.gob.mx/cms/uploads/attachment/file/732470/Botiquin_compressed.pdf",
   safeWater: "https://cevece.edomex.gob.mx/sites/cevece.edomex.gob.mx/files/files/docs/tripticos/2023/Semana22.pdf",
 };
@@ -385,9 +386,9 @@ export const emergency = {
       url: "https://puntonorte.info/2026/11/05/cabildo-de-tijuana-emite-declaratoria-de-emergencia-ante-inminente-llegada-de-el-nino/",
     },
     {
-      title: "Avisos del clima",
-      detail: "Servicio Meteorológico Nacional",
-      url: "https://smn.conagua.gob.mx/",
+      title: "Pronóstico del clima",
+      detail: "Protección Civil de Baja California",
+      url: sources.forecast,
     },
   ],
   sheltersUrl: "https://proteccioncivil.tijuana.gob.mx/refugios.aspx",
@@ -1240,7 +1241,7 @@ export const ninoOutlook = {
     "https://apps.tijuana.gob.mx/webpanel/comunicado/comunicadoCompleto.aspx?iIdComunicado=+37235",
   links: [
     { label: "Qué es El Niño (NOAA)", href: "https://www.noaa.gov/understanding-el-nino" },
-    { label: "SMN, avisos del clima", href: "https://smn.conagua.gob.mx/" },
+    { label: "Pronóstico de Protección Civil BC", href: sources.forecast },
     { label: "Protección Civil Tijuana", href: "https://proteccioncivil.tijuana.gob.mx/" },
   ],
 };

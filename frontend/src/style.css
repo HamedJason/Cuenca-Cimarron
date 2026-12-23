@@ -6071,7 +6071,7 @@ button.prep-card {
 /* ===== Pie: marca y redes, equipo de diseño y contacto ===== */
 .footer-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr) minmax(0, 1.1fr);
   gap: 28px 40px;
   padding-top: 8px;
 }
@@ -6111,7 +6111,32 @@ button.prep-card {
 .footer-mail svg {
   flex: none;
 }
+/* El correo oficial manda; los del equipo quedan como dato de apoyo */
+.footer-mail-main {
+  font-weight: 700;
+}
+.footer-team-mails {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.footer-team-mails a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--muted);
+  font-size: 14px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.footer-team-mails a:focus-visible {
+  text-decoration: underline;
+}
 @media (hover: hover) {
+  .footer-team-mails a:hover {
+    color: var(--link);
+    text-decoration: underline;
+  }
   .footer-mail:hover {
     color: var(--link);
     text-decoration-color: currentColor;

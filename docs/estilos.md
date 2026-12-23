@@ -151,7 +151,7 @@ Tres columnas en computadora; en celular, una debajo de otra.
 
 - **Marca y redes:** icono, nombre, escudo UABC y "Síguenos". Instagram, Facebook, TikTok y YouTube. Una red nueva sin enlace todavía se vería con borde punteado y "próximamente"; las redes están en `socials`, dentro de `frontend/src/data.js`
 - **Equipo de desarrollo:** Jason Alejandro Hamed Valdez, Fernando Onit Sibaja Gomez y Kevin Osmar Valdez Meza
-- **Contacto:** los correos del equipo, como enlaces que abren el correo
+- **Contacto:** el correo oficial, `cuencacimarrona.fcqi@uabc.edu.mx`, es el que destaca. Abajo van los del equipo, más chicos y sin icono
 
 ## Redes sociales
 

@@ -65,7 +65,9 @@ watch(
 // Con un alumno con sesión, su lista de tareas toma ese lugar.
 // Tampoco en Mi cimarrón, donde taparía la tienda.
 const showPlayButton = computed(() => !["/juegos", "/mi-cimarron"].includes(route.path) && !student.value);
-const contactEmails = [
+// El correo oficial es el que destaca en el pie; los del equipo van abajo, más discretos.
+const officialEmail = "cuencacimarrona.fcqi@uabc.edu.mx";
+const teamEmails = [
   "jason.hamed@uabc.edu.mx",
   "onit.sibaja@uabc.edu.mx",
   "k1288703@uabc.edu.mx",
@@ -272,11 +274,14 @@ onBeforeUnmount(() => headerObserver?.disconnect());
         </div>
         <div>
           <h2 class="footer-title">Contacto</h2>
-          <ul class="footer-list">
-            <li v-for="email in contactEmails" :key="email">
-              <a class="footer-mail" :href="`mailto:${email}`"
-                ><Icon name="mail" :size="18" />{{ email }}</a
-              >
+          <a class="footer-mail footer-mail-main" :href="`mailto:${officialEmail}`"
+            ><Icon name="mail" :size="20" /><span
+              >{{ officialEmail.split("@")[0] }}<wbr />@{{ officialEmail.split("@")[1] }}</span
+            ></a
+          >
+          <ul class="footer-team-mails" aria-label="Correos del equipo de desarrollo">
+            <li v-for="email in teamEmails" :key="email">
+              <a :href="`mailto:${email}`">{{ email }}</a>
             </li>
           </ul>
         </div>
