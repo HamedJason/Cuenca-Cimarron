@@ -21,8 +21,8 @@ export const ui = {
     ht: "Enfòmasyon sa a se pou ou, kèlkeswa kote ou soti",
   },
   lead: {
-    es: "Con El Niño llueve fuerte en Tijuana. Aquí está lo más importante para cuidar a tu familia",
-    ht: "Ak El Niño, lapli tonbe fò nan Tijuana. Men sa ki pi enpòtan pou pwoteje fanmi ou",
+    es: "Con El Niño llueve fuerte en Baja California. Aquí está lo más importante para cuidar a tu familia",
+    ht: "Ak El Niño, lapli tonbe fò nan Baja California. Men sa ki pi enpòtan pou pwoteje fanmi ou",
   },
   chooseLanguage: { es: "Idioma", ht: "Lang" },
   rightsTitle: { es: "Tus derechos en México", ht: "Dwa ou nan Meksik" },
@@ -245,7 +245,7 @@ export const cardFields = [
 
 // Solo en español: para maestras, maestros y directivos
 export const teacherTips = [
-  "Imprime la tarjeta para cada alumno y llénenla juntos en clase. Muchos niños no saben su dirección en Tijuana",
+  "Imprime la tarjeta para cada alumno y llénenla juntos en clase. Muchos niños no saben su dirección",
   "Lean las frases en voz alta con el botón «Escuchar» y practíquenlas como juego de roles: un alumno llama y otro contesta como operadora",
   "Junta a cada alumno nuevo con un compañero que lo acompañe en un simulacro",
   "Manda el enlace a las familias por WhatsApp: la página abre en creole con ?lang=ht al final",

@@ -387,7 +387,8 @@ export const municipios = [
         nombre: "CESPE",
         whatsapp: "646 199 9936",
         detalle: "WhatsApp todos los días de 7 a 21 h",
-        fuente: "https://www.cespe.gob.mx/public/cuenta-cespe-con-nuevo-numero-de-whatsapp-para-atencion-de-reportes",
+        // CESPE quitó el aviso de su sitio: se enlaza la copia archivada (revisada el 22 de diciembre de 2026)
+        fuente: "https://web.archive.org/web/20251009165550/https://www.cespe.gob.mx/public/cuenta-cespe-con-nuevo-numero-de-whatsapp-para-atencion-de-reportes",
       },
     }),
     // Atención a mujeres en situación de violencia (oficinas y centros, no líneas de emergencia)

@@ -34,7 +34,7 @@ export const moduleThemes = [
       {
         id: "nino-tijuana",
         icon: "cloud",
-        title: "El Niño en Tijuana",
+        title: "El Niño en Baja California",
         lead: "El Niño hace más probable que llueva fuerte, pero no dice cuándo ni cuánto lloverá en tu colonia",
         points: ninoOutlook.cards.map((card) => `${card.title}: ${card.text.charAt(0).toLowerCase()}${card.text.slice(1)}`),
         tip: "Sigue los avisos del clima y de Protección Civil",

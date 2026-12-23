@@ -1,11 +1,19 @@
-import { describe, expect, it } from "vitest";
-import { mount } from "@vue/test-utils";
+import { readFileSync } from "node:fs";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { enableAutoUnmount, mount, shallowMount } from "@vue/test-utils";
+import Home from "../src/views/Home.vue";
+import WeatherAlert from "../src/components/WeatherAlert.vue";
+import LessonModal from "../src/components/LessonModal.vue";
+import { openLesson, closeLesson } from "../src/composables/useLesson";
+import { borrarMunicipio, fijarMunicipio } from "../src/composables/useMunicipio";
 import CuencaNivel from "../src/components/CuencaNivel.vue";
 import { mezclar, juegosAlAzar } from "../src/juegosAlAzar";
-import { games } from "../src/data";
+import { games, weatherAlert } from "../src/data";
 import { metaPara, metaAnterior } from "../src/components/cuencaMeta";
 import { contornos, punto, MAPA_BC } from "../src/mapaBC";
 import { municipios } from "../src/municipios";
+
+enableAutoUnmount(afterEach);
 
 describe("Juegos al azar", () => {
   it("salen todos, sin repetir", () => {
@@ -45,5 +53,59 @@ describe("Mapa de bienvenida", () => {
       expect(y).toBeGreaterThanOrEqual(0);
       expect(y).toBeLessThanOrEqual(MAPA_BC.alto);
     }
+  });
+});
+
+describe("Aviso de lluvias en el inicio", () => {
+  afterEach(() => vi.useRealTimers());
+  const verEn = (fecha) => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(fecha);
+    return mount(WeatherAlert).find(".weather-alert").exists();
+  };
+  it("el inicio lo trae puesto", () => {
+    const home = shallowMount(Home, { global: { stubs: { RouterLink: true } } });
+    expect(home.findComponent(WeatherAlert).exists()).toBe(true);
+  });
+  it("solo se ve entre sus fechas", () => {
+    const from = new Date(weatherAlert.from).getTime();
+    const until = new Date(weatherAlert.until).getTime();
+    expect(verEn(from - 1000)).toBe(false);
+    expect(verEn(from)).toBe(true);
+    expect(verEn(until - 1000)).toBe(true);
+    expect(verEn(until)).toBe(false);
+  });
+});
+
+describe("Tema de El Niño por municipio", () => {
+  afterEach(() => {
+    closeLesson();
+    borrarMunicipio();
+  });
+  const tema = async (id) => {
+    fijarMunicipio(id);
+    openLesson("conozca");
+    const modal = mount(LessonModal, { global: { stubs: { RouterLink: true, PacificLab: true, AnimClip: true } } });
+    await modal.vm.$nextTick();
+    return modal.text();
+  };
+  it("en Tijuana trae el comunicado y su Protección Civil", async () => {
+    const texto = await tema("tijuana");
+    expect(texto).toContain("¿Qué significa para Tijuana?");
+    expect(texto).toContain("Ver el comunicado");
+    expect(texto).toContain("Protección Civil Tijuana");
+  });
+  it("en los demás habla de Baja California y no manda a Tijuana", async () => {
+    const texto = await tema("mexicali");
+    expect(texto).toContain("¿Qué significa para Baja California?");
+    expect(texto).toContain("Pronóstico de Protección Civil BC");
+    expect(texto).not.toContain("Tijuana");
+  });
+});
+
+describe("Vista previa al compartir", () => {
+  it("la imagen lleva la dirección completa: WhatsApp y Facebook no abren rutas relativas", () => {
+    const html = readFileSync("index.html", "utf8");
+    expect(html).toMatch(/property="og:image" content="https:\/\//);
   });
 });

@@ -12,6 +12,7 @@ import { requireOpinion } from "../composables/useOpinion";
 import { activeLesson, closeLesson, openLesson } from "../composables/useLesson";
 import { savedList } from "../composables/storage";
 import { municipioActual } from "../composables/useMunicipio";
+import { esTijuana } from "../municipios";
 import {
   familyPlan,
   firstAidGroups,
@@ -62,6 +63,14 @@ watch(planComplete, onComplete("plan-listo"), { immediate: true });
 watch(aidComplete, onComplete("botiquin-listo"), { immediate: true });
 
 const lesson = activeLesson;
+const enTijuana = computed(() => esTijuana(municipioActual.value));
+// Fuentes de El Niño más la Protección Civil del municipio, si tiene sitio propio
+const ninoLinks = computed(() => [
+  ...ninoOutlook.links,
+  ...(municipioActual.value.proteccionCivilUrl
+    ? [{ label: `Protección Civil ${municipioActual.value.nombre}`, href: municipioActual.value.proteccionCivilUrl }]
+    : []),
+]);
 // Cada tema empieza desde arriba: la ventana se regresa al inicio al cerrarla
 // y al saltar de un tema a otro (cerrada ya no se puede mover).
 const modal = ref(null);
@@ -115,8 +124,7 @@ function goTo(id) {
           <PacificLab />
         </section>
         <section class="lesson-part" aria-labelledby="leccion-tijuana">
-          <h3 id="leccion-tijuana">¿Qué significa para Tijuana?</h3>
-          <p v-if="municipioActual.id !== 'tijuana'"><span class="tijuana-badge">Información de Tijuana</span></p>
+          <h3 id="leccion-tijuana">¿Qué significa para {{ enTijuana ? "Tijuana" : "Baja California" }}?</h3>
           <div class="lesson-cards">
             <article
               v-for="(card, i) in ninoOutlook.cards"
@@ -128,7 +136,7 @@ function goTo(id) {
               <span>{{ card.text }}</span>
             </article>
           </div>
-          <p class="lesson-note">
+          <p v-if="enTijuana" class="lesson-note">
             {{ ninoOutlook.note }} ·
             <a :href="ninoOutlook.noteHref" target="_blank" rel="noopener"
               >Ver el comunicado</a
@@ -139,7 +147,7 @@ function goTo(id) {
           <h3 id="leccion-fuentes">Fuentes oficiales</h3>
           <div class="lesson-links">
             <a
-              v-for="link in ninoOutlook.links"
+              v-for="link in ninoLinks"
               :key="link.href"
               class="button secondary"
               :href="link.href"

@@ -85,7 +85,7 @@ return [
     ],
     [
         'key' => 'modulo-nino-tijuana',
-        'title' => 'El Niño en Tijuana',
+        'title' => 'El Niño en Baja California',
         'kind' => 'modulo',
         'mode' => 'pregunta',
         'points' => 10,

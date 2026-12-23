@@ -151,7 +151,7 @@ export const supplies = [
   },
 ];
 export const sources = {
-  plan: "https://www1.cenapred.unam.mx/es/Publicaciones/archivos/288-INFOGRAFAPLANFAMILIARDEPROTECCINCIVIL.PDF",
+  plan: "https://www.cenapred.gob.mx/es/Publicaciones/archivos/288-INFOGRAFAPLANFAMILIARDEPROTECCINCIVIL.PDF",
   backpack:
     "https://www.gob.mx/cenapred/articulos/la-seguridad-empieza-en-casa-prepara-tu-mochila-de-emergencia-228213",
   climate: "https://www.noaa.gov/understanding-el-nino",
@@ -1068,10 +1068,10 @@ export const lessons = [
     icon: "cloud",
     tone: "blue",
     title: "Qué es El Niño",
-    short: "Por qué puede llover más en Tijuana",
+    short: "Por qué puede llover más en Baja California",
     intro:
       "El Niño es un calentamiento del océano Pacífico. Eso cambia la lluvia y el clima",
-    body: "En Tijuana puede traer mucha lluvia, inundaciones y deslaves. Un deslave es cuando la tierra de un cerro se cae",
+    body: "En Baja California puede traer mucha lluvia, inundaciones y deslaves. Un deslave es cuando la tierra de un cerro se cae",
     points: [
       "Haz un plan con tu familia",
       "Ten lista tu mochila",
@@ -1220,7 +1220,7 @@ export const healthAlarms = [
   "Casi se ahoga o tragó agua de arroyo",
 ];
 
-// Qué significa El Niño para Tijuana (comunicado municipal del 2 nov 2026)
+// Qué significa El Niño aquí. Los consejos sirven para todo el estado; la nota es del comunicado municipal de Tijuana del 2 nov 2026
 export const ninoOutlook = {
   cards: [
     {
@@ -1236,13 +1236,13 @@ export const ninoOutlook = {
       text: "Una tormenta sola no es El Niño. Sigue los avisos oficiales",
     },
   ],
+  // El comunicado y el enlace del municipio solo salen en Tijuana (LessonModal.vue)
   note: "Las lluvias podrían empezar entre finales de noviembre y diciembre de 2026",
   noteHref:
     "https://apps.tijuana.gob.mx/webpanel/comunicado/comunicadoCompleto.aspx?iIdComunicado=+37235",
   links: [
     { label: "Qué es El Niño (NOAA)", href: "https://www.noaa.gov/understanding-el-nino" },
     { label: "Pronóstico de Protección Civil BC", href: sources.forecast },
-    { label: "Protección Civil Tijuana", href: "https://proteccioncivil.tijuana.gob.mx/" },
   ],
 };
 

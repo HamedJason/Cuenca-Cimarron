@@ -58,7 +58,23 @@ Después de esto no hay que hacer nada más. Los contenedores tienen `restart: u
 
 ## HTTPS
 
-En el servidor de la facultad el HTTPS lo pone un proxy que ya existe delante del puerto 8090 (https://cuencacimarrona.software-fcqi.com). El sitio no necesita nada más.
+En el servidor de la facultad el HTTPS lo pone un proxy que ya existe delante del puerto 8090 (https://cuencacimarrona.software-fcqi.com).
+
+Ese proxy tiene que mandar la IP real del visitante. Si no, todo el estado cuenta como una sola IP y comparte los límites de la API (600 peticiones por minuto). En Nginx son estas líneas junto al `proxy_pass`:
+
+```nginx
+proxy_set_header Host $host;
+proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+proxy_set_header X-Forwarded-Proto $scheme;
+```
+
+El sitio solo le cree ese encabezado a direcciones de red privada (`set_real_ip_from` en `frontend/nginx.conf`). Si el proxy tiene una IP pública, hay que agregarla ahí.
+
+Para revisarlo, este comando dice cuántas peticiones quedan. Se corre en una red y luego en otra, dentro del mismo minuto: si la segunda sigue la cuenta de la primera en lugar de empezar en 599, el límite se está compartiendo.
+
+```bash
+curl -s -D - -o /dev/null https://cuencacimarrona.software-fcqi.com/api/version | grep -i remaining
+```
 
 Para un servidor sin HTTPS, el compose trae el servicio `proxy` (Caddy), apagado por defecto. Para encenderlo:
 

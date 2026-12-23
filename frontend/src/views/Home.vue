@@ -11,6 +11,7 @@ import MascotGuide from "../components/MascotGuide.vue";
 import FollowSection from "../components/FollowSection.vue";
 import CuencaNivel from "../components/CuencaNivel.vue";
 import { metaPara } from "../components/cuencaMeta";
+import WeatherAlert from "../components/WeatherAlert.vue";
 import AlertaTijuanaApp from "../components/AlertaTijuanaApp.vue";
 import { emergency, advice, weatherAlert, aulaFotos } from "../data";
 import AulaCarrusel from "../components/AulaCarrusel.vue";
@@ -103,7 +104,6 @@ const titleRain = Array.from({ length: 130 }, () => ({
 // Refugios: se elige uno en la lista y se muestra su tarjeta, sin recorrer toda la lista.
 // En Tijuana son los de Protección Civil (con mapa). En otros municipios, los que se usaron en
 // octubre de 2026 (sin coordenadas: solo dirección y "Cómo llegar").
-const CENAPRED_REFUGIOS = "https://preparados.gob.mx/apps/RefugiosTemporales/consulta.php";
 const shelterList = computed(() => (tijuana.value ? emergency.shelters : (muni.value.refugios ?? [])));
 const shelterIndex = ref(0);
 watch(() => muni.value.id, () => (shelterIndex.value = 0));
@@ -263,6 +263,8 @@ const stationMapHref = (item) =>
           >Teléfonos de Protección Civil, Bomberos, Cruz Roja y más</span
         ><span class="directory-bar-go">Ver directorio <Icon name="arrow" :size="18" /></span></span
     ></RouterLink>
+    <!-- Solo se ve entre las fechas de weatherAlert (data.js) -->
+    <WeatherAlert />
     <section class="aula-intro" aria-labelledby="titulo-equipo">
       <div class="wrap aula-row">
         <div class="aula-text">
@@ -532,14 +534,6 @@ const stationMapHref = (item) =>
             >Lista oficial de refugios</a
           >
           <a
-            v-else-if="shelterList.length"
-            class="text-link"
-            :href="CENAPRED_REFUGIOS"
-            target="_blank"
-            rel="noopener"
-            >Buscador de refugios de CENAPRED</a
-          >
-          <a
             class="text-link"
             :href="weatherAlert.sheltersUrl"
             target="_blank"
@@ -662,7 +656,7 @@ const stationMapHref = (item) =>
                 <path d="M4 25h36" />
                 <path d="M4 34h22c5 0 6 8 1 8" /></svg></span
             ><strong>Qué es El Niño</strong
-            ><PointsTag activity-key="lectura-conozca" /><span>Y qué se espera en Tijuana</span></button
+            ><PointsTag activity-key="lectura-conozca" /><span>Y qué se espera en {{ tijuana ? "Tijuana" : "Baja California" }}</span></button
           >
           <button type="button" class="prep-card cc-watermark" @click="openLesson('planfamiliar')"
             ><span class="prep-icon" aria-hidden="true"

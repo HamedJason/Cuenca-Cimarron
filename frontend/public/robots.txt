@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /admin
+Disallow: /configurar
+Disallow: /docente
+Disallow: /invitacion
+Disallow: /api/
+
+Sitemap: https://cuencacimarrona.software-fcqi.com/sitemap.xml

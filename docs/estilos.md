@@ -137,6 +137,8 @@ Reglas:
 
 ## Inicio
 
+Cuando hay un aviso de lluvias vigente (`WeatherAlert.vue`), sale justo debajo del 911 y se quita solo en su fecha.
+
 Orden de arriba hacia abajo: propósito, 911, aviso de El Niño, números, refugios y mapa, juegos, preparación, consejos y quiénes somos.
 
 - **Propósito** (`.purpose-hero`): va antes del 911 a pedido del equipo, como única excepción a "primero lo que sirve en una emergencia". Por eso en celular es compacto: el 911 empieza justo después del contador
