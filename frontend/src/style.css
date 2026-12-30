@@ -10770,9 +10770,15 @@ details.call-more {
 }
 
 /* ===== App Alerta Tijuana: banda guinda con oro como el cartel oficial (solo en Tijuana) ===== */
+/* --app-*: colores de la banda; cada app pone los suyos (CimAlert está más abajo) */
 .band-app {
-  background: var(--gov);
-  color: #fff;
+  --app-bg: var(--gov);
+  --app-text: #fff;
+  --app-accent: #ffd98a;
+  --app-ink: var(--gov-deep);
+  --app-edge: var(--gov-deep);
+  background: var(--app-bg);
+  color: var(--app-text);
   border-block: 6px solid var(--uabc-gold);
 }
 .app-row {
@@ -10785,10 +10791,10 @@ details.call-more {
 .app-phone {
   width: 132px;
   padding: 10px 8px 14px;
-  border: 4px solid var(--gov-deep);
+  border: 4px solid var(--app-edge);
   border-radius: 26px;
   background: #fff;
-  box-shadow: 0 8px 0 var(--gov-deep);
+  box-shadow: 0 8px 0 var(--app-edge);
   rotate: -6deg;
 }
 .app-phone-screen {
@@ -10803,7 +10809,7 @@ details.call-more {
   width: 40px;
   height: 6px;
   border-radius: 6px;
-  background: var(--gov-deep);
+  background: var(--app-ink);
 }
 .app-phone-alert {
   width: 72px;
@@ -10849,19 +10855,19 @@ details.call-more {
   .app-phone-alert { animation: none; }
 }
 .app-label {
-  color: #ffd98a;
+  color: var(--app-accent);
   font-size: 15px;
   font-weight: 700;
 }
 .band-app h2 {
   margin: 2px 0 8px;
-  color: #fff;
+  color: var(--app-text);
   font-size: 48px;
   line-height: 1;
 }
 .band-app .app-lead {
   max-width: 560px;
-  color: #fff;
+  color: var(--app-text);
   font-size: 18px;
 }
 .app-stores {
@@ -10876,11 +10882,11 @@ details.call-more {
   gap: 12px;
   min-height: 60px;
   padding: 8px 22px 8px 16px;
-  border: 3px solid var(--gov-deep);
+  border: 3px solid var(--app-edge);
   border-radius: var(--radius-button);
   background: #fff;
-  color: var(--gov-deep);
-  box-shadow: 0 5px 0 var(--gov-deep);
+  color: var(--app-ink);
+  box-shadow: 0 5px 0 var(--app-edge);
   transition: background 0.15s, color 0.15s;
 }
 .app-store svg {
@@ -10907,15 +10913,15 @@ details.call-more {
   }
 }
 .app-store:active {
-  box-shadow: 0 1px 0 var(--gov-deep);
+  box-shadow: 0 1px 0 var(--app-edge);
   translate: 0 4px;
 }
 .band-app .app-store:focus-visible {
-  outline-color: #fff;
+  outline-color: var(--app-text);
 }
 .app-motto {
   margin-top: 16px;
-  color: #ffd98a;
+  color: var(--app-accent);
   font-weight: 700;
 }
 .app-qrs {
@@ -10930,10 +10936,10 @@ details.call-more {
   justify-items: center;
   gap: 6px;
   padding: 10px 10px 8px;
-  border: 3px solid var(--gov-deep);
+  border: 3px solid var(--app-edge);
   border-radius: var(--radius-card);
   background: #fff;
-  color: var(--gov-deep);
+  color: var(--app-ink);
   font-weight: 700;
   font-size: 15px;
 }
@@ -10943,16 +10949,8 @@ details.call-more {
   height: auto;
 }
 :root[data-theme="dark"] .band-app {
-  background: var(--gov-deep);
-}
-:root[data-theme="dark"] :is(.app-phone, .app-store, .app-qrs li) {
-  border-color: #2e0818;
-}
-:root[data-theme="dark"] .app-phone {
-  box-shadow: 0 8px 0 #2e0818;
-}
-:root[data-theme="dark"] .app-store {
-  box-shadow: 0 5px 0 #2e0818;
+  --app-bg: var(--gov-deep);
+  --app-edge: #2e0818;
 }
 /* En celular la app se baja con los botones: los QR solo sirven en computadora */
 @media (max-width: 980px) {
@@ -10979,6 +10977,149 @@ details.call-more {
   }
   .app-store {
     justify-content: center;
+  }
+}
+
+/* ===== App CimAlert (UABC): banda crema con verde y ocre como el cartel oficial ===== */
+.band-cimalert {
+  --app-bg: #efeae4;
+  --app-text: #00542c;
+  --app-accent: #7d5200;
+  --app-ink: #00542c;
+  --app-edge: #003d24;
+  /* Franja de precaución del logo */
+  border: 0;
+}
+.band-cimalert::before,
+.band-cimalert::after {
+  content: "";
+  display: block;
+  height: 8px;
+  background: repeating-linear-gradient(-55deg, #00542c 0 14px, #dd971a 14px 28px);
+}
+.band-cimalert .app-row {
+  padding-bottom: 28px;
+}
+.ca-phone {
+  padding: 6px;
+}
+.ca-screen {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+.ca-pin {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: ca-pin 6s ease-in-out infinite;
+}
+.ca-pin:nth-of-type(2) { animation-delay: 0.5s; }
+.ca-pin:nth-of-type(3) { animation-delay: 1s; }
+@keyframes ca-pin {
+  0%, 12%, 100% { translate: 0 0; }
+  6% { translate: 0 -5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ca-pin { animation: none; }
+}
+.ca-logo {
+  display: block;
+  width: 290px;
+  max-width: 100%;
+  height: auto;
+  margin: 8px 0 16px;
+}
+.band-cimalert h2 {
+  font-size: 40px;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.band-cimalert .app-lead {
+  color: #1c2621;
+}
+.app-store.is-soon {
+  border: 2px dashed currentColor;
+  background: none;
+  color: var(--app-text);
+  box-shadow: none;
+}
+.ca-features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 24px;
+  margin-block: 0;
+  padding-block: 24px 36px;
+  list-style: none;
+}
+.ca-features li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 14px;
+}
+.ca-features svg {
+  grid-row: 1 / 3;
+  width: 52px;
+  height: 52px;
+  fill: none;
+  stroke: var(--app-text);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ca-features .is-gold {
+  stroke: #dd971a;
+}
+.ca-features .is-gold-fill {
+  fill: #dd971a;
+  stroke: none;
+}
+.ca-features strong {
+  align-self: end;
+  color: var(--app-text);
+  font-family: var(--font-heading);
+  font-size: 22px;
+  line-height: 1.1;
+}
+.ca-features li > span {
+  align-self: start;
+  color: var(--app-soft, #4d4438);
+  font-size: 15px;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+:root[data-theme="dark"] .band-cimalert {
+  --app-bg: #12382a;
+  --app-text: #fff;
+  --app-accent: #ffd98a;
+  --app-edge: #06180f;
+  --app-soft: #e3e6df;
+}
+:root[data-theme="dark"] .band-cimalert .app-lead {
+  color: #fff;
+}
+/* El logo no cambia de color: en oscuro va sobre el crema del cartel */
+:root[data-theme="dark"] .ca-logo {
+  box-sizing: border-box;
+  width: 322px;
+  padding: 12px 16px;
+  border-radius: var(--radius-button);
+  background: #efeae4;
+}
+@media (max-width: 760px) {
+  .ca-features {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 4px 32px;
+  }
+  .ca-features svg {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (max-width: 600px) {
+  .band-cimalert h2 {
+    font-size: 32px;
   }
 }
 

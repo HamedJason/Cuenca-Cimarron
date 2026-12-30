@@ -13,6 +13,7 @@ import CuencaNivel from "../components/CuencaNivel.vue";
 import { metaPara } from "../components/cuencaMeta";
 import WeatherAlert from "../components/WeatherAlert.vue";
 import AlertaTijuanaApp from "../components/AlertaTijuanaApp.vue";
+import CimAlertApp from "../components/CimAlertApp.vue";
 import { emergency, advice, weatherAlert, aulaFotos } from "../data";
 import AulaCarrusel from "../components/AulaCarrusel.vue";
 import { juegosAlAzar as games } from "../juegosAlAzar";
@@ -469,6 +470,7 @@ const stationMapHref = (item) =>
     </section>
 
     <AlertaTijuanaApp v-if="tijuana" />
+    <CimAlertApp />
 
     <div class="wrap home-body">
 
