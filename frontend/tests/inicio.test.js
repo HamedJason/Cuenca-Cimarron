@@ -3,6 +3,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { enableAutoUnmount, mount, shallowMount } from "@vue/test-utils";
 import Home from "../src/views/Home.vue";
 import WeatherAlert from "../src/components/WeatherAlert.vue";
+import AlertaTijuanaApp from "../src/components/AlertaTijuanaApp.vue";
+import CimAlertApp from "../src/components/CimAlertApp.vue";
 import LessonModal from "../src/components/LessonModal.vue";
 import { openLesson, closeLesson } from "../src/composables/useLesson";
 import { borrarMunicipio, fijarMunicipio } from "../src/composables/useMunicipio";
@@ -74,6 +76,28 @@ describe("Aviso de lluvias en el inicio", () => {
     expect(verEn(from)).toBe(true);
     expect(verEn(until - 1000)).toBe(true);
     expect(verEn(until)).toBe(false);
+  });
+});
+
+describe("Apps para descargar en el inicio", () => {
+  afterEach(() => borrarMunicipio());
+  const inicio = (id) => {
+    fijarMunicipio(id);
+    return shallowMount(Home, { global: { stubs: { RouterLink: true } } });
+  };
+  it("CimAlert sale en todos los municipios y Alerta Tijuana solo en Tijuana", () => {
+    for (const m of municipios) {
+      const home = inicio(m.id);
+      expect(home.findComponent(CimAlertApp).exists()).toBe(true);
+      expect(home.findComponent(AlertaTijuanaApp).exists()).toBe(m.id === "tijuana");
+    }
+  });
+  it("CimAlert solo enlaza a Google Play, y el QR lleva al mismo lugar", () => {
+    const app = shallowMount(CimAlertApp);
+    const url = "https://play.google.com/store/apps/details?id=com.tecla.cimalert";
+    expect(app.findAll("a").map((a) => a.attributes("href"))).toEqual([url]);
+    expect(app.findComponent({ name: "QrCode" }).props("text")).toBe(url);
+    expect(app.text()).toContain("Próximamente en");
   });
 });
 

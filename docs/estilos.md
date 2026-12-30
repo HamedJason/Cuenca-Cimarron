@@ -145,6 +145,7 @@ Orden de arriba hacia abajo: propósito, 911, aviso de El Niño, números, refug
 - **Contador** (`.purpose-counter`): la misma cifra del pie (visitas únicas por navegador, `composables/useVisits.js`). Dice "personas ya se están preparando": habla de un proceso en marcha, no promete que ya estén preparadas. Si la API falla no muestra número, solo "Súmate a la gente que ya se está preparando". Nunca se muestran cifras estimadas
 - **Invita a alguien**: abre el menú de compartir del teléfono; en computadora copia el enlace
 - En celular (600 px o menos) el contador es una sola fila chica: número, texto y botón de compartir solo con icono, para no competir con el 911
+- **Apps para descargar** (`.band-app`): Alerta Tijuana (guinda, solo en Tijuana) y CimAlert de la UABC (crema con verde y ocre, en todos los municipios). Cada una lleva los colores de su cartel oficial en las variables `--app-*`. El logo de CimAlert (`assets/images/apps/cimalert.webp`) no se recolorea: en modo oscuro va sobre crema
 - **Quiénes somos** (`.team`): foto del equipo y el enfoque DUA (Diseño Universal para el Aprendizaje: leer, jugar y hacer). La foto se pone en `teamPhoto`, dentro de `Home.vue`; mientras no exista se ve un marco punteado
 
 ## Pie de página
